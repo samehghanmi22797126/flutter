@@ -1,0 +1,28 @@
+{
+  "@@locale": "en",
+  "appTitle": "Prochain Train",
+
+  "navHome": "Home",
+  "navStations": "Stations",
+  "navMap": "Map",
+  "navProfile": "Profile",
+
+  "menuSettings": "Settings",
+  "menuAbout": "About",
+
+  "switchToDarkTheme": "Switch to dark theme",
+  "switchToLightTheme": "Switch to light theme",
+
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsLanguage": "Language",
+  "languageSystem": "Device language",
+
+  "comingSoon": "This screen is coming soon.",
+
+  "aboutDescription": "The next SNCFT suburban trains around Tunis and in the Sahel.",
+  "aboutTimetableSource": "Timetables: SNCFT, winter 2026–2027 timetables.",
+  "aboutMapSource": "Map and tracks: © OpenStreetMap contributors (ODbL)."
+}

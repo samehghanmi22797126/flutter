@@ -1,0 +1,47 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Prochain Train",
+  "@appTitle": {"description": "Name of the app"},
+
+  "navHome": "Accueil",
+  "@navHome": {"description": "Bottom navigation: home tab"},
+  "navStations": "Gares",
+  "@navStations": {"description": "Bottom navigation: stations tab"},
+  "navMap": "Carte",
+  "@navMap": {"description": "Bottom navigation: map tab"},
+  "navProfile": "Profil",
+  "@navProfile": {"description": "Bottom navigation: profile tab"},
+
+  "menuSettings": "Paramètres",
+  "@menuSettings": {"description": "Drawer item and title of the settings screen"},
+  "menuAbout": "À propos",
+  "@menuAbout": {"description": "Drawer item and title of the about screen"},
+
+  "switchToDarkTheme": "Passer au thème sombre",
+  "@switchToDarkTheme": {"description": "Tooltip of the theme button when the light theme is shown"},
+  "switchToLightTheme": "Passer au thème clair",
+  "@switchToLightTheme": {"description": "Tooltip of the theme button when the dark theme is shown"},
+
+  "settingsTheme": "Thème",
+  "@settingsTheme": {"description": "Settings section title"},
+  "themeSystem": "Système",
+  "@themeSystem": {"description": "Theme option: follow the device"},
+  "themeLight": "Clair",
+  "@themeLight": {"description": "Theme option: light"},
+  "themeDark": "Sombre",
+  "@themeDark": {"description": "Theme option: dark"},
+  "settingsLanguage": "Langue",
+  "@settingsLanguage": {"description": "Settings section title"},
+  "languageSystem": "Langue de l'appareil",
+  "@languageSystem": {"description": "Language option: follow the device language"},
+
+  "comingSoon": "Cet écran arrive bientôt.",
+  "@comingSoon": {"description": "Shown on screens that are not built yet"},
+
+  "aboutDescription": "Les prochains trains de banlieue SNCFT autour de Tunis et au Sahel.",
+  "@aboutDescription": {"description": "Short description on the about screen"},
+  "aboutTimetableSource": "Horaires : SNCFT, horaires d'hiver 2026–2027.",
+  "@aboutTimetableSource": {"description": "Credit for the timetable data"},
+  "aboutMapSource": "Carte et voies : © contributeurs OpenStreetMap (ODbL).",
+  "@aboutMapSource": {"description": "Credit for the map data"}
+}

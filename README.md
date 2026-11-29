@@ -93,12 +93,30 @@ firebase apps:android:sha:create 1:149907961876:android:f266bf81ec4f7461598f01 <
 ## Project layout
 
 ```
-flake.nix          toolchain: Flutter, Android SDK, emulator, Firebase CLI
-lib/               app source
-test/              tests
-android/           Android project (Gradle)
-assets/            icons and images
+flake.nix                 toolchain: Flutter, Android SDK, emulator, Firebase CLI
+lib/
+  main.dart               starts Firebase, opens the saved preferences, runs the app
+  app.dart                MaterialApp: theme, language, router
+  core/                   preferences, theme and language (Riverpod notifiers)
+  router/app_router.dart  named routes; the four tabs are a nested StatefulShellRoute
+  features/<screen>/      one folder per screen
+  l10n/                   translations: app_fr.arb, app_en.arb, app_ar.arb
+test/                     widget tests
+android/                  Android project (Gradle)
+firestore.rules           Firestore security rules
 ```
+
+### Conventions
+
+- **State:** Riverpod (`flutter_riverpod`) notifiers, without code generation.
+- **Material:** Flutter 3.50 ships Material as the `material_ui` package. Import
+  `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`.
+- **Text:** every string shown on screen goes in the three `.arb` files. French (`app_fr.arb`) is
+  the template, and the fallback when the device language isn't supported. `flutter run` and
+  `flutter test` regenerate `lib/l10n/app_localizations*.dart`; run `flutter gen-l10n` to do it
+  by hand.
+- **Right to left:** use `EdgeInsetsDirectional` and `AlignmentDirectional` (start/end), not
+  left/right, so Arabic screens mirror correctly.
 
 ## Updating the toolchain
 

@@ -58,7 +58,9 @@
           sdkRoot = "${androidSdk}/libexec/android-sdk";
         in
         {
-          default = pkgs.mkShell {
+          # No C toolchain from Nix: native code (e.g. the objective_c package that
+          # `flutter test` builds on macOS) must use the system one, Xcode on macOS.
+          default = pkgs.mkShellNoCC {
             packages = [
               pkgs.flutter
               pkgs.jdk17

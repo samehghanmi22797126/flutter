@@ -1,0 +1,28 @@
+{
+  "@@locale": "ar",
+  "appTitle": "القطار القادم",
+
+  "navHome": "الرئيسية",
+  "navStations": "المحطات",
+  "navMap": "الخريطة",
+  "navProfile": "الملف الشخصي",
+
+  "menuSettings": "الإعدادات",
+  "menuAbout": "حول التطبيق",
+
+  "switchToDarkTheme": "التبديل إلى المظهر الداكن",
+  "switchToLightTheme": "التبديل إلى المظهر الفاتح",
+
+  "settingsTheme": "المظهر",
+  "themeSystem": "النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "settingsLanguage": "اللغة",
+  "languageSystem": "لغة الجهاز",
+
+  "comingSoon": "هذه الشاشة قادمة قريبًا.",
+
+  "aboutDescription": "قطارات الضواحي القادمة للشركة الوطنية للسكك الحديدية التونسية حول تونس وفي الساحل.",
+  "aboutTimetableSource": "المواعيد: الشركة الوطنية للسكك الحديدية التونسية، مواعيد شتاء 2026–2027.",
+  "aboutMapSource": "الخريطة والسكك: © المساهمون في OpenStreetMap ‏(ODbL)."
+}
