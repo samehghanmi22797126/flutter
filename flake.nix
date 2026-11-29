@@ -31,7 +31,12 @@
       abiFor = system: if nixpkgs.lib.hasPrefix "aarch64" system then "arm64-v8a" else "x86_64";
 
       androidSdkArgs = system: {
-        platformVersions = [ platformVersion ];
+        # Plugins compile against their own SDK level (firebase_core uses 34).
+        platformVersions = [
+          "34"
+          "35"
+          platformVersion
+        ];
         buildToolsVersions = [
           "35.0.0"
           "36.0.0"

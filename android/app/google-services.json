@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "149907961876",
+    "project_id": "prochain-train-tn",
+    "storage_bucket": "prochain-train-tn.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149907961876:android:f266bf81ec4f7461598f01",
+        "android_client_info": {
+          "package_name": "tn.prochaintrain.prochain_train"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGQTnfcDI9Ac6OIsmMPkQSeldz-F6CVgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

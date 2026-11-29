@@ -1,0 +1,26 @@
+{
+  "firestore": {
+    "database": "(default)",
+    "location": "eur3",
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "prochain-train-tn",
+          "appId": "1:149907961876:android:f266bf81ec4f7461598f01",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "prochain-train-tn",
+          "configurations": {
+            "android": "1:149907961876:android:f266bf81ec4f7461598f01"
+          }
+        }
+      }
+    }
+  }
+}

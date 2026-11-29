@@ -49,19 +49,34 @@ Google Sign-In and push notifications need. It waits until the device has booted
 
 ### Firebase
 
-Configuration isn't committed yet. Once the team's Firebase project exists:
+The app uses the Firebase project **`prochain-train-tn`**
+([console](https://console.firebase.google.com/project/prochain-train-tn/overview)). Its client
+configuration is committed: `lib/firebase_options.dart` and `android/app/google-services.json`.
+These identify the project and are not secrets; access is controlled by the Firestore rules.
+
+| File | What it is |
+| --- | --- |
+| `firebase.json`, `.firebaserc` | Firebase CLI settings, with `prochain-train-tn` as the default project |
+| `firestore.rules` | Firestore security rules. Locked (no client access) until the data model is written |
+
+Deploy the rules after changing them with `firebase deploy --only firestore:rules`. To use the
+CLI, log in once per machine with `firebase login`; your Google account needs access to the
+project.
+
+To regenerate the client configuration, for example after enabling a sign-in method:
 
 ```bash
-firebase login                              # once per machine
 dart pub global activate flutterfire_cli    # once per machine
-flutterfire configure                       # writes lib/firebase_options.dart and google-services.json
+flutterfire configure --project=prochain-train-tn --platforms=android \
+  --android-package-name=tn.prochaintrain.prochain_train --yes
 ```
 
-Google Sign-In also needs each developer's debug SHA-1 key added in the Firebase console
-(Project settings → Your apps → Android):
+Google Sign-In only works with a debug key that is registered in the project, and each
+developer's machine has its own. To register yours, run this inside `nix develop`:
 
 ```bash
 keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android | grep SHA1
+firebase apps:android:sha:create 1:149907961876:android:f266bf81ec4f7461598f01 <your SHA1>
 ```
 
 ## Common commands
@@ -93,7 +108,8 @@ them to the latest nixpkgs.
 The Android SDK lives in the read-only Nix store, so Gradle can't download a missing SDK part. If a
 build fails with *"Failed to install the following SDK components"* or *"NDK not found"*, add that
 version to `androidSdkArgs` in `flake.nix` and re-enter `nix develop`. The versions there follow
-Flutter 3.50: compile SDK 36, NDK 28.2.13676358, build tools 35.0.0 and 36.0.0.
+Flutter 3.50: compile SDK 36, NDK 28.2.13676358, build tools 35.0.0 and 36.0.0. Platforms 34 and
+35 are there too, because plugins compile against their own level (`firebase_core` uses 34).
 
 ## Credits
 
