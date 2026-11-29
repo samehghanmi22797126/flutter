@@ -1,5 +1,101 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# projet-sameh
+# Prochain Train
 
-Created in [T3 Code](https://t3.codes).
+A Flutter app for SNCFT suburban trains around Tunis and in the Sahel: when the next train comes to
+the station nearest to you, where each train is on the line, and alerts for the trains you follow.
+
+Mini-project for the Flutter course. It uses Firebase (Cloud Firestore, FirebaseAuth with
+email/password and Google Sign-In, Cloud Messaging), and the app is available in French, English
+and Arabic.
+
+> **Status:** project skeleton only. The development environment and the default Flutter app are
+> set up; the features are still to be built.
+
+## Getting started
+
+The whole toolchain comes from [`flake.nix`](flake.nix): Flutter, JDK 17, the Android SDK (platform,
+build tools, NDK, emulator, Google Play system image) and the Firebase CLI. You don't need Android
+Studio or a separate Flutter install.
+
+### Requirements
+
+- [Nix](https://nixos.org/download/) with flakes enabled (`experimental-features = nix-command flakes`).
+- About 10 GB of free disk space for the Android SDK, the emulator image and Gradle's cache.
+- macOS (Apple Silicon or Intel) or Linux.
+
+### First run
+
+```bash
+nix develop            # shell with flutter, adb, java and firebase (first time: a few GB to download)
+flutter pub get
+nix run .#emulator     # in a second terminal: starts the Android emulator
+flutter run            # builds the app and installs it on the emulator
+```
+
+Inside `nix develop` you can check the setup with `flutter doctor`. The Chrome, Xcode and Android
+Studio lines can be ignored; only the Flutter and Android toolchain lines matter.
+
+### The emulator
+
+`nix run .#emulator` starts a Pixel device running Android 16 with the Google Play image, which
+Google Sign-In and push notifications need. It waits until the device has booted, then returns.
+
+- **The device is kept between runs**, in `~/.android/avd/pixel.avd`, so a Google account added
+  on it stays signed in.
+- **To reset it** (or apply a changed setting from `flake.nix`), delete it and start it again:
+  `rm -rf ~/.android/avd/pixel.avd ~/.android/avd/pixel.ini`.
+- **A real phone** works too: enable USB debugging, plug it in, and `flutter run` will offer it.
+
+### Firebase
+
+Configuration isn't committed yet. Once the team's Firebase project exists:
+
+```bash
+firebase login                              # once per machine
+dart pub global activate flutterfire_cli    # once per machine
+flutterfire configure                       # writes lib/firebase_options.dart and google-services.json
+```
+
+Google Sign-In also needs each developer's debug SHA-1 key added in the Firebase console
+(Project settings → Your apps → Android):
+
+```bash
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android | grep SHA1
+```
+
+## Common commands
+
+| Command | What it does |
+| --- | --- |
+| `nix develop` | Opens the development shell |
+| `nix run .#emulator` | Starts the Android emulator |
+| `flutter run` | Runs the app on the emulator or a connected phone |
+| `flutter analyze` | Static analysis (lints from `analysis_options.yaml`) |
+| `flutter test` | Runs the tests in `test/` |
+| `flutter build apk --debug` | Builds an APK in `build/app/outputs/flutter-apk/` |
+
+## Project layout
+
+```
+flake.nix          toolchain: Flutter, Android SDK, emulator, Firebase CLI
+lib/               app source
+test/              tests
+android/           Android project (Gradle)
+assets/            icons and images
+```
+
+## Updating the toolchain
+
+`flake.lock` pins every tool, so the whole team gets the same versions. `nix flake update` moves
+them to the latest nixpkgs.
+
+The Android SDK lives in the read-only Nix store, so Gradle can't download a missing SDK part. If a
+build fails with *"Failed to install the following SDK components"* or *"NDK not found"*, add that
+version to `androidSdkArgs` in `flake.nix` and re-enter `nix develop`. The versions there follow
+Flutter 3.50: compile SDK 36, NDK 28.2.13676358, build tools 35.0.0 and 36.0.0.
+
+## Credits
+
+- Timetables: SNCFT, winter 2026–2027 suburban timetables.
+- Map and track data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
