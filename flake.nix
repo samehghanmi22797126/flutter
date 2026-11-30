@@ -30,7 +30,10 @@
       ndkVersion = "28.2.13676358";
       abiFor = system: if nixpkgs.lib.hasPrefix "aarch64" system then "arm64-v8a" else "x86_64";
 
-      androidSdkArgs = system: {
+      # The SDK for building the app. No emulator or system images here: each
+      # system image is about 1.7 GB, and androidenv adds one per platform
+      # version. The emulator has its own SDK (packages.emulator).
+      androidSdkArgs = {
         # Plugins compile against their own SDK level (firebase_core uses 34).
         platformVersions = [
           "34"
@@ -44,25 +47,31 @@
         includeNDK = true;
         ndkVersions = [ ndkVersion ];
         cmakeVersions = [ "3.22.1" ];
-        includeEmulator = true;
-        includeSystemImages = true;
-        systemImageTypes = [ "google_apis_playstore" ];
-        abiVersions = [ (abiFor system) ];
+        # The legacy "tools" package is obsolete and pulls in JDK 8.
+        toolsVersion = null;
       };
     in
     {
       devShells = forAllSystems (
         system: pkgs:
         let
-          androidSdk = (pkgs.androidenv.composeAndroidPackages (androidSdkArgs system)).androidsdk;
+          androidSdk = (pkgs.androidenv.composeAndroidPackages androidSdkArgs).androidsdk;
           sdkRoot = "${androidSdk}/libexec/android-sdk";
+          # Only the Android target: the default also downloads the iOS, macOS
+          # and web engines (about 1.1 GB on macOS).
+          flutter = pkgs.flutter.override {
+            supportedTargetFlutterPlatforms = [
+              "universal"
+              "android"
+            ];
+          };
         in
         {
           # No C toolchain from Nix: native code (e.g. the objective_c package that
           # `flutter test` builds on macOS) must use the system one, Xcode on macOS.
           default = pkgs.mkShellNoCC {
             packages = [
-              pkgs.flutter
+              flutter
               pkgs.jdk17
               androidSdk
               pkgs.firebase-tools
@@ -101,7 +110,8 @@
               "hw.keyboard" = "yes";
               "disk.dataPartition.size" = "8G";
             };
-            sdkExtraArgs = androidSdkArgs system;
+            # emulateApp adds the emulator and the system image for platformVersion.
+            sdkExtraArgs.toolsVersion = null;
           };
         }
       );

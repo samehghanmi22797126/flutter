@@ -21,7 +21,7 @@ Studio or a separate Flutter install.
 ### Requirements
 
 - [Nix](https://nixos.org/download/) with flakes enabled (`experimental-features = nix-command flakes`).
-- About 10 GB of free disk space for the Android SDK, the emulator image and Gradle's cache.
+- About 10 GB of free disk space for the Android SDK, Gradle's cache and the emulator.
 - macOS (Apple Silicon or Intel) or Linux.
 
 ### First run
@@ -128,6 +128,21 @@ build fails with *"Failed to install the following SDK components"* or *"NDK not
 version to `androidSdkArgs` in `flake.nix` and re-enter `nix develop`. The versions there follow
 Flutter 3.50: compile SDK 36, NDK 28.2.13676358, build tools 35.0.0 and 36.0.0. Platforms 34 and
 35 are there too, because plugins compile against their own level (`firebase_core` uses 34).
+
+The shell holds only what building the app needs: about 2 GB from the Nix cache, plus the SDK
+parts that come from Google. Flutter is limited to the Android target, and the shell's SDK has no
+emulator or system images; `nix run .#emulator` fetches those separately, the first time it runs.
+
+### "Error resolving plugin dev.flutter.flutter-plugin-loader"
+
+After an update or a garbage collection, `flutter build` can fail with this error, pointing at
+`~/.cache/flutter/nix-flutter-tools-gradle/<rev>/build.gradle.kts`. nixpkgs' Flutter keeps two
+links to its Gradle plugin in that folder, and doesn't update them when Flutter moves to a new
+store path. Delete the two links; the next build recreates them:
+
+```bash
+rm ~/.cache/flutter/nix-flutter-tools-gradle/*/build.gradle.kts ~/.cache/flutter/nix-flutter-tools-gradle/*/src
+```
 
 ## Credits
 
