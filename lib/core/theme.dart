@@ -6,10 +6,16 @@ import 'preferences.dart';
 const _seedColor = Color(0xFF00696B);
 
 ThemeData buildTheme(Brightness brightness) {
+  final colors = ColorScheme.fromSeed(
+    seedColor: _seedColor,
+    brightness: brightness,
+  );
   return ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: _seedColor,
-      brightness: brightness,
+    colorScheme: colors,
+    // The default selected color is too close to the others in the dark theme.
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      selectedItemColor: colors.primary,
+      unselectedItemColor: colors.onSurfaceVariant,
     ),
   );
 }

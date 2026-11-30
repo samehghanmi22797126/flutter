@@ -97,7 +97,9 @@
         system: pkgs: {
           emulator = pkgs.androidenv.emulateApp {
             name = "emulator";
-            deviceName = "pixel";
+            deviceName = "pixel_6";
+            # Without a device profile, avdmanager makes a 320x640 mdpi screen.
+            androidAvdFlags = "--device pixel_6";
             inherit platformVersion;
             abiVersion = abiFor system;
             systemImageType = "google_apis_playstore";

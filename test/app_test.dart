@@ -142,12 +142,13 @@ void main() {
 
   for (final code in ['fr', 'en', 'ar']) {
     testWidgets('fits a small phone screen in "$code"', (tester) async {
-      tester.view.physicalSize = const Size(360, 640);
+      tester.view.physicalSize = const Size(320, 640);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await pumpApp(tester, saved: {PreferenceKeys.languageCode: code});
 
-      // Any overflow in these screens makes the test fail.
+      // Any overflow in these screens makes the test fail. 320 dp is the
+      // narrowest Android phone width.
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.settings_outlined));

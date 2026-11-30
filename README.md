@@ -41,10 +41,10 @@ Studio lines can be ignored; only the Flutter and Android toolchain lines matter
 `nix run .#emulator` starts a Pixel device running Android 16 with the Google Play image, which
 Google Sign-In and push notifications need. It waits until the device has booted, then returns.
 
-- **The device is kept between runs**, in `~/.android/avd/pixel.avd`, so a Google account added
+- **The device is kept between runs**, in `~/.android/avd/pixel_6.avd`, so a Google account added
   on it stays signed in.
 - **To reset it** (or apply a changed setting from `flake.nix`), delete it and start it again:
-  `rm -rf ~/.android/avd/pixel.avd ~/.android/avd/pixel.ini`.
+  `rm -rf ~/.android/avd/pixel_6.avd ~/.android/avd/pixel_6.ini`.
 - **A real phone** works too: enable USB debugging, plug it in, and `flutter run` will offer it.
 
 ### Firebase

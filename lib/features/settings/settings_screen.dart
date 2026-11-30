@@ -26,20 +26,19 @@ class SettingsScreen extends ConsumerWidget {
               segments: [
                 ButtonSegment(
                   value: ThemeMode.system,
-                  icon: const Icon(Icons.brightness_auto_outlined),
                   label: Text(l10n.themeSystem),
                 ),
                 ButtonSegment(
                   value: ThemeMode.light,
-                  icon: const Icon(Icons.light_mode_outlined),
                   label: Text(l10n.themeLight),
                 ),
                 ButtonSegment(
                   value: ThemeMode.dark,
-                  icon: const Icon(Icons.dark_mode_outlined),
                   label: Text(l10n.themeDark),
                 ),
               ],
+              // Text only: with icons, "System" wraps on a 320 dp screen.
+              showSelectedIcon: false,
               selected: {themeMode},
               onSelectionChanged: (selection) =>
                   ref.read(themeModeProvider.notifier).set(selection.single),
