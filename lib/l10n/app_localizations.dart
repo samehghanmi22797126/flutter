@@ -213,6 +213,264 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Carte et voies : © contributeurs OpenStreetMap (ODbL).'**
   String get aboutMapSource;
+
+  /// Login screen heading
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get authWelcome;
+
+  /// Login screen subheading
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour suivre vos trains.'**
+  String get authWelcomeSubtitle;
+
+  /// Title of the login screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get authSignInTitle;
+
+  /// Title of the sign-up screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get authRegisterTitle;
+
+  /// Sign-up screen subheading
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelques informations pour commencer.'**
+  String get authRegisterSubtitle;
+
+  /// Title of the forgot-password screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié'**
+  String get authForgotTitle;
+
+  /// Explanation on the forgot-password screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre adresse e-mail. Nous vous enverrons un lien pour choisir un nouveau mot de passe.'**
+  String get authForgotHelp;
+
+  /// Shown after a reset email is requested
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un compte existe pour {email}, un lien vient d\'y être envoyé. Pensez à vérifier les spams.'**
+  String authResetSent(String email);
+
+  /// Form field label
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get fieldName;
+
+  /// Form field label
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get fieldEmail;
+
+  /// Form field label
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get fieldPassword;
+
+  /// Form field label
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le mot de passe'**
+  String get fieldConfirmPassword;
+
+  /// Helper text under the new password field
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins 8 caractères, avec une lettre et un chiffre'**
+  String get passwordHint;
+
+  /// Tooltip of the eye button
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get showPassword;
+
+  /// Tooltip of the eye button
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get hidePassword;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get actionSignIn;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get actionRegister;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get actionGoogle;
+
+  /// Link on the login screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get actionForgotPassword;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le lien'**
+  String get actionSendResetLink;
+
+  /// Button after the reset email is sent
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get actionBackToSignIn;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get actionSignOut;
+
+  /// Before the sign-up link
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ?'**
+  String get noAccountYet;
+
+  /// Before the sign-in link
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ?'**
+  String get alreadyHaveAccount;
+
+  /// Between the email form and the Google button
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get orSeparator;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre nom.'**
+  String get errNameRequired;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom doit contenir au moins 2 caractères.'**
+  String get errNameTooShort;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre adresse e-mail.'**
+  String get errEmailRequired;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette adresse e-mail n\'est pas valide. Exemple : nom@exemple.com'**
+  String get errEmailInvalid;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre mot de passe.'**
+  String get errPasswordRequired;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe doit contenir au moins 8 caractères.'**
+  String get errPasswordTooShort;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe doit contenir au moins une lettre et un chiffre.'**
+  String get errPasswordWeak;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux mots de passe ne correspondent pas.'**
+  String get errPasswordMismatch;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette adresse e-mail n\'est pas valide.'**
+  String get authErrInvalidEmail;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail ou mot de passe incorrect.'**
+  String get authErrWrongCredentials;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte existe déjà avec cette adresse e-mail. Connectez-vous plutôt.'**
+  String get authErrEmailInUse;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mot de passe est trop faible. Choisissez-en un plus long.'**
+  String get authErrWeakPassword;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte a été désactivé.'**
+  String get authErrUserDisabled;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de tentatives. Réessayez dans quelques minutes.'**
+  String get authErrTooManyRequests;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion Internet. Vérifiez votre réseau et réessayez.'**
+  String get authErrNetwork;
+
+  /// Firebase error
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue. Réessayez.'**
+  String get authErrUnknown;
+
+  /// Shown when the account has no name
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageur'**
+  String get profileNoName;
+
+  /// Accessibility label of the splash screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement…'**
+  String get loading;
 }
 
 class _AppLocalizationsDelegate

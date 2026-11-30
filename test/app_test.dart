@@ -1,41 +1,8 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:prochain_train/app.dart';
 import 'package:prochain_train/core/preferences.dart';
-import 'package:prochain_train/features/shell/tab_scaffold.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
-/// Starts the app with [saved] as what is already stored on the device.
-Future<SharedPreferencesWithCache> pumpApp(
-  WidgetTester tester, {
-  Map<String, Object> saved = const {},
-}) async {
-  SharedPreferencesAsyncPlatform.instance =
-      InMemorySharedPreferencesAsync.withData({...saved});
-  final preferences = await openPreferences();
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [preferencesProvider.overrideWithValue(preferences)],
-      child: const App(),
-    ),
-  );
-  await tester.pumpAndSettle();
-  return preferences;
-}
-
-Brightness shownBrightness(WidgetTester tester) =>
-    Theme.of(tester.element(find.byType(TabScaffold).first)).brightness;
-
-TextDirection shownDirection(WidgetTester tester) =>
-    Directionality.of(tester.element(find.byType(TabScaffold).first));
-
-void setDeviceLocale(WidgetTester tester, Locale locale) {
-  tester.platformDispatcher.localesTestValue = [locale];
-  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-}
+import 'helpers/app_harness.dart';
 
 void main() {
   group('language', () {

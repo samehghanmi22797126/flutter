@@ -1,47 +1,256 @@
 {
   "@@locale": "fr",
   "appTitle": "Prochain Train",
-  "@appTitle": {"description": "Name of the app"},
-
+  "@appTitle": {
+    "description": "Name of the app"
+  },
   "navHome": "Accueil",
-  "@navHome": {"description": "Bottom navigation: home tab"},
+  "@navHome": {
+    "description": "Bottom navigation: home tab"
+  },
   "navStations": "Gares",
-  "@navStations": {"description": "Bottom navigation: stations tab"},
+  "@navStations": {
+    "description": "Bottom navigation: stations tab"
+  },
   "navMap": "Carte",
-  "@navMap": {"description": "Bottom navigation: map tab"},
+  "@navMap": {
+    "description": "Bottom navigation: map tab"
+  },
   "navProfile": "Profil",
-  "@navProfile": {"description": "Bottom navigation: profile tab"},
-
+  "@navProfile": {
+    "description": "Bottom navigation: profile tab"
+  },
   "menuSettings": "Paramètres",
-  "@menuSettings": {"description": "Drawer item and title of the settings screen"},
+  "@menuSettings": {
+    "description": "Drawer item and title of the settings screen"
+  },
   "menuAbout": "À propos",
-  "@menuAbout": {"description": "Drawer item and title of the about screen"},
-
+  "@menuAbout": {
+    "description": "Drawer item and title of the about screen"
+  },
   "switchToDarkTheme": "Passer au thème sombre",
-  "@switchToDarkTheme": {"description": "Tooltip of the theme button when the light theme is shown"},
+  "@switchToDarkTheme": {
+    "description": "Tooltip of the theme button when the light theme is shown"
+  },
   "switchToLightTheme": "Passer au thème clair",
-  "@switchToLightTheme": {"description": "Tooltip of the theme button when the dark theme is shown"},
-
+  "@switchToLightTheme": {
+    "description": "Tooltip of the theme button when the dark theme is shown"
+  },
   "settingsTheme": "Thème",
-  "@settingsTheme": {"description": "Settings section title"},
+  "@settingsTheme": {
+    "description": "Settings section title"
+  },
   "themeSystem": "Système",
-  "@themeSystem": {"description": "Theme option: follow the device"},
+  "@themeSystem": {
+    "description": "Theme option: follow the device"
+  },
   "themeLight": "Clair",
-  "@themeLight": {"description": "Theme option: light"},
+  "@themeLight": {
+    "description": "Theme option: light"
+  },
   "themeDark": "Sombre",
-  "@themeDark": {"description": "Theme option: dark"},
+  "@themeDark": {
+    "description": "Theme option: dark"
+  },
   "settingsLanguage": "Langue",
-  "@settingsLanguage": {"description": "Settings section title"},
+  "@settingsLanguage": {
+    "description": "Settings section title"
+  },
   "languageSystem": "Langue de l'appareil",
-  "@languageSystem": {"description": "Language option: follow the device language"},
-
+  "@languageSystem": {
+    "description": "Language option: follow the device language"
+  },
   "comingSoon": "Cet écran arrive bientôt.",
-  "@comingSoon": {"description": "Shown on screens that are not built yet"},
-
+  "@comingSoon": {
+    "description": "Shown on screens that are not built yet"
+  },
   "aboutDescription": "Les prochains trains de banlieue SNCFT autour de Tunis et au Sahel.",
-  "@aboutDescription": {"description": "Short description on the about screen"},
+  "@aboutDescription": {
+    "description": "Short description on the about screen"
+  },
   "aboutTimetableSource": "Horaires : SNCFT, horaires d'hiver 2026–2027.",
-  "@aboutTimetableSource": {"description": "Credit for the timetable data"},
+  "@aboutTimetableSource": {
+    "description": "Credit for the timetable data"
+  },
   "aboutMapSource": "Carte et voies : © contributeurs OpenStreetMap (ODbL).",
-  "@aboutMapSource": {"description": "Credit for the map data"}
+  "@aboutMapSource": {
+    "description": "Credit for the map data"
+  },
+  "authWelcome": "Bienvenue",
+  "@authWelcome": {
+    "description": "Login screen heading"
+  },
+  "authWelcomeSubtitle": "Connectez-vous pour suivre vos trains.",
+  "@authWelcomeSubtitle": {
+    "description": "Login screen subheading"
+  },
+  "authSignInTitle": "Connexion",
+  "@authSignInTitle": {
+    "description": "Title of the login screen"
+  },
+  "authRegisterTitle": "Créer un compte",
+  "@authRegisterTitle": {
+    "description": "Title of the sign-up screen"
+  },
+  "authRegisterSubtitle": "Quelques informations pour commencer.",
+  "@authRegisterSubtitle": {
+    "description": "Sign-up screen subheading"
+  },
+  "authForgotTitle": "Mot de passe oublié",
+  "@authForgotTitle": {
+    "description": "Title of the forgot-password screen"
+  },
+  "authForgotHelp": "Entrez votre adresse e-mail. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+  "@authForgotHelp": {
+    "description": "Explanation on the forgot-password screen"
+  },
+  "authResetSent": "Si un compte existe pour {email}, un lien vient d'y être envoyé. Pensez à vérifier les spams.",
+  "@authResetSent": {
+    "description": "Shown after a reset email is requested",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldName": "Nom",
+  "@fieldName": {
+    "description": "Form field label"
+  },
+  "fieldEmail": "Adresse e-mail",
+  "@fieldEmail": {
+    "description": "Form field label"
+  },
+  "fieldPassword": "Mot de passe",
+  "@fieldPassword": {
+    "description": "Form field label"
+  },
+  "fieldConfirmPassword": "Confirmer le mot de passe",
+  "@fieldConfirmPassword": {
+    "description": "Form field label"
+  },
+  "passwordHint": "Au moins 8 caractères, avec une lettre et un chiffre",
+  "@passwordHint": {
+    "description": "Helper text under the new password field"
+  },
+  "showPassword": "Afficher le mot de passe",
+  "@showPassword": {
+    "description": "Tooltip of the eye button"
+  },
+  "hidePassword": "Masquer le mot de passe",
+  "@hidePassword": {
+    "description": "Tooltip of the eye button"
+  },
+  "actionSignIn": "Se connecter",
+  "@actionSignIn": {
+    "description": "Button"
+  },
+  "actionRegister": "Créer un compte",
+  "@actionRegister": {
+    "description": "Button"
+  },
+  "actionGoogle": "Continuer avec Google",
+  "@actionGoogle": {
+    "description": "Button"
+  },
+  "actionForgotPassword": "Mot de passe oublié ?",
+  "@actionForgotPassword": {
+    "description": "Link on the login screen"
+  },
+  "actionSendResetLink": "Envoyer le lien",
+  "@actionSendResetLink": {
+    "description": "Button"
+  },
+  "actionBackToSignIn": "Retour à la connexion",
+  "@actionBackToSignIn": {
+    "description": "Button after the reset email is sent"
+  },
+  "actionSignOut": "Se déconnecter",
+  "@actionSignOut": {
+    "description": "Button"
+  },
+  "noAccountYet": "Pas encore de compte ?",
+  "@noAccountYet": {
+    "description": "Before the sign-up link"
+  },
+  "alreadyHaveAccount": "Déjà un compte ?",
+  "@alreadyHaveAccount": {
+    "description": "Before the sign-in link"
+  },
+  "orSeparator": "ou",
+  "@orSeparator": {
+    "description": "Between the email form and the Google button"
+  },
+  "errNameRequired": "Entrez votre nom.",
+  "@errNameRequired": {
+    "description": "Validation"
+  },
+  "errNameTooShort": "Le nom doit contenir au moins 2 caractères.",
+  "@errNameTooShort": {
+    "description": "Validation"
+  },
+  "errEmailRequired": "Entrez votre adresse e-mail.",
+  "@errEmailRequired": {
+    "description": "Validation"
+  },
+  "errEmailInvalid": "Cette adresse e-mail n'est pas valide. Exemple : nom@exemple.com",
+  "@errEmailInvalid": {
+    "description": "Validation"
+  },
+  "errPasswordRequired": "Entrez votre mot de passe.",
+  "@errPasswordRequired": {
+    "description": "Validation"
+  },
+  "errPasswordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+  "@errPasswordTooShort": {
+    "description": "Validation"
+  },
+  "errPasswordWeak": "Le mot de passe doit contenir au moins une lettre et un chiffre.",
+  "@errPasswordWeak": {
+    "description": "Validation"
+  },
+  "errPasswordMismatch": "Les deux mots de passe ne correspondent pas.",
+  "@errPasswordMismatch": {
+    "description": "Validation"
+  },
+  "authErrInvalidEmail": "Cette adresse e-mail n'est pas valide.",
+  "@authErrInvalidEmail": {
+    "description": "Firebase error"
+  },
+  "authErrWrongCredentials": "E-mail ou mot de passe incorrect.",
+  "@authErrWrongCredentials": {
+    "description": "Firebase error"
+  },
+  "authErrEmailInUse": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous plutôt.",
+  "@authErrEmailInUse": {
+    "description": "Firebase error"
+  },
+  "authErrWeakPassword": "Ce mot de passe est trop faible. Choisissez-en un plus long.",
+  "@authErrWeakPassword": {
+    "description": "Firebase error"
+  },
+  "authErrUserDisabled": "Ce compte a été désactivé.",
+  "@authErrUserDisabled": {
+    "description": "Firebase error"
+  },
+  "authErrTooManyRequests": "Trop de tentatives. Réessayez dans quelques minutes.",
+  "@authErrTooManyRequests": {
+    "description": "Firebase error"
+  },
+  "authErrNetwork": "Pas de connexion Internet. Vérifiez votre réseau et réessayez.",
+  "@authErrNetwork": {
+    "description": "Firebase error"
+  },
+  "authErrUnknown": "Une erreur est survenue. Réessayez.",
+  "@authErrUnknown": {
+    "description": "Firebase error"
+  },
+  "profileNoName": "Voyageur",
+  "@profileNoName": {
+    "description": "Shown when the account has no name"
+  },
+  "loading": "Chargement…",
+  "@loading": {
+    "description": "Accessibility label of the splash screen"
+  }
 }
