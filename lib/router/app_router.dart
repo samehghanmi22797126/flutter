@@ -8,12 +8,19 @@ import '../features/auth/forgot_password_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_screen.dart';
 import '../features/auth/splash_screen.dart';
+import '../features/holidays/holidays_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/live/live_trains_screen.dart';
 import '../features/map/map_screen.dart';
+import '../features/my_trains/my_trains_screen.dart';
+import '../features/profile/edit_profile_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/report/report_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/main_shell.dart';
+import '../features/stations/station_detail_screen.dart';
 import '../features/stations/stations_screen.dart';
+import '../features/trains/train_detail_screen.dart';
 
 /// Route names, used with `context.goNamed` / `context.pushNamed`.
 abstract final class Routes {
@@ -22,9 +29,17 @@ abstract final class Routes {
   static const register = 'register';
   static const forgotPassword = 'forgot-password';
   static const home = 'home';
+  static const pickStation = 'pick-station';
   static const stations = 'stations';
+  static const stationDetail = 'station-detail';
   static const map = 'map';
+  static const myTrains = 'my-trains';
+  static const train = 'train';
+  static const live = 'live';
+  static const holidays = 'holidays';
+  static const report = 'report';
   static const profile = 'profile';
+  static const editProfile = 'edit-profile';
   static const settings = 'settings';
   static const about = 'about';
 }
@@ -46,6 +61,13 @@ String? authRedirect(AsyncValue<AppUser?> auth, String path) {
   return null;
 }
 
+/// A screen a tapped notification asked for before the user was signed in.
+class PendingRoute {
+  String? route;
+}
+
+final pendingRouteProvider = Provider<PendingRoute>((ref) => PendingRoute());
+
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-runs the redirect when the user signs in or out, without rebuilding
   // the router (which would reset the navigation stacks).
@@ -55,12 +77,21 @@ final routerProvider = Provider<GoRouter>((ref) {
     (_, next) => authChanges.value = next,
     fireImmediately: true,
   );
+  final pending = ref.watch(pendingRouteProvider);
 
   final router = GoRouter(
     initialLocation: '/splash',
     refreshListenable: authChanges,
-    redirect: (context, state) =>
-        authRedirect(authChanges.value, state.matchedLocation),
+    redirect: (context, state) {
+      final target = authRedirect(authChanges.value, state.matchedLocation);
+      // Once signed in, open the screen a notification asked for.
+      if (target == '/home' && pending.route != null) {
+        final route = pending.route;
+        pending.route = null;
+        return route;
+      }
+      return target;
+    },
     routes: [
       GoRoute(
         path: '/splash',
@@ -85,8 +116,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           initialEmail: state.uri.queryParameters['email'],
         ),
       ),
-      // The bottom navigation bar. Each tab is a branch with its own navigator,
-      // so a tab keeps its screen stack when the user switches away and back.
+      // The bottom navigation bar. Each tab is a branch with its own
+      // navigator, so a tab keeps its screen stack when the user switches
+      // away and back.
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => MainShell(shell: shell),
         branches: [
@@ -96,6 +128,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/home',
                 name: Routes.home,
                 builder: (_, _) => const HomeScreen(),
+                routes: [
+                  // Returns the chosen station's id to the home screen.
+                  GoRoute(
+                    path: 'pick-station',
+                    name: Routes.pickStation,
+                    builder: (_, _) => const StationPickerScreen(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -105,6 +145,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/stations',
                 name: Routes.stations,
                 builder: (_, _) => const StationsScreen(),
+                routes: [
+                  // Nested in the tab: /stations/rades.
+                  GoRoute(
+                    path: ':stationId',
+                    name: Routes.stationDetail,
+                    builder: (_, state) => StationDetailScreen(
+                      stationId: state.pathParameters['stationId']!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -113,22 +163,59 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/map',
                 name: Routes.map,
-                builder: (_, _) => const MapScreen(),
+                // ?station= centres the map on a station.
+                builder: (_, state) =>
+                    MapScreen(stationId: state.uri.queryParameters['station']),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/profile',
-                name: Routes.profile,
-                builder: (_, _) => const ProfileScreen(),
+                path: '/my-trains',
+                name: Routes.myTrains,
+                builder: (_, _) => const MyTrainsScreen(),
               ),
             ],
           ),
         ],
       ),
-      // Opened from the drawer, over the whole shell.
+      // Over the whole shell. Notifications open /train/<id>?station=<id>.
+      GoRoute(
+        path: '/train/:trainId',
+        name: Routes.train,
+        builder: (_, state) => TrainDetailScreen(
+          trainId: state.pathParameters['trainId']!,
+          stationId: state.uri.queryParameters['station'],
+        ),
+      ),
+      GoRoute(
+        path: '/live',
+        name: Routes.live,
+        builder: (_, _) => const LiveTrainsScreen(),
+      ),
+      GoRoute(
+        path: '/holidays',
+        name: Routes.holidays,
+        builder: (_, _) => const HolidaysScreen(),
+      ),
+      GoRoute(
+        path: '/report',
+        name: Routes.report,
+        builder: (_, _) => const ReportScreen(),
+      ),
+      GoRoute(
+        path: '/profile',
+        name: Routes.profile,
+        builder: (_, _) => const ProfileScreen(),
+        routes: [
+          GoRoute(
+            path: 'edit',
+            name: Routes.editProfile,
+            builder: (_, _) => const EditProfileScreen(),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/settings',
         name: Routes.settings,

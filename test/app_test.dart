@@ -92,14 +92,17 @@ void main() {
     setDeviceLocale(tester, const Locale('en'));
     await pumpApp(tester);
 
-    for (final tab in ['Stations', 'Map', 'Profile', 'Home']) {
+    for (final tab in ['Stations', 'Map', 'My trains', 'Home']) {
       await tester.tap(
         find.descendant(
           of: find.byType(BottomNavigationBar),
           matching: find.text(tab),
         ),
       );
-      await tester.pumpAndSettle();
+      // The map moves its trains every second and "My trains" loops an
+      // animation, so these screens never settle: wait a fixed time.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       expect(
         find.descendant(of: find.byType(AppBar), matching: find.text(tab)),
         findsOneWidget,

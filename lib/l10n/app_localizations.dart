@@ -190,12 +190,6 @@ abstract class AppLocalizations {
   /// **'Langue de l\'appareil'**
   String get languageSystem;
 
-  /// Shown on screens that are not built yet
-  ///
-  /// In fr, this message translates to:
-  /// **'Cet écran arrive bientôt.'**
-  String get comingSoon;
-
   /// Short description on the about screen
   ///
   /// In fr, this message translates to:
@@ -471,6 +465,792 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Chargement…'**
   String get loading;
+
+  /// Bottom navigation tab
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes trains'**
+  String get navMyTrains;
+
+  /// Drawer item
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get menuProfile;
+
+  /// Drawer item and screen title
+  ///
+  /// In fr, this message translates to:
+  /// **'Trains en direct'**
+  String get menuLive;
+
+  /// Drawer item and screen title
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours fériés'**
+  String get menuHolidays;
+
+  /// Drawer item and screen title
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler un problème'**
+  String get menuReport;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get actionRetry;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get actionCancel;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get actionSave;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get actionDelete;
+
+  /// Home header
+  ///
+  /// In fr, this message translates to:
+  /// **'Gare la plus proche'**
+  String get homeNearest;
+
+  /// Home header
+  ///
+  /// In fr, this message translates to:
+  /// **'Gare choisie'**
+  String get homeChosen;
+
+  /// Distance to the station
+  ///
+  /// In fr, this message translates to:
+  /// **'à {distance} · {minutes} min à pied'**
+  String homeDistance(String distance, int minutes);
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de gare'**
+  String get homeChangeStation;
+
+  /// Button: go back to the nearest station
+  ///
+  /// In fr, this message translates to:
+  /// **'La plus proche'**
+  String get homeUseNearest;
+
+  /// Shown while locating
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche de votre position…'**
+  String get homeLocating;
+
+  /// Button and title
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une gare'**
+  String get homePickStation;
+
+  /// Location problem
+  ///
+  /// In fr, this message translates to:
+  /// **'La localisation est désactivée sur votre téléphone.'**
+  String get locationServiceOff;
+
+  /// Location problem
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'application n\'a pas accès à votre position.'**
+  String get locationDenied;
+
+  /// Location problem
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre position est introuvable pour le moment.'**
+  String get locationUnavailable;
+
+  /// Location help
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une gare, ou autorisez la localisation pour voir la plus proche.'**
+  String get locationExplain;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get locationOpenSettings;
+
+  /// Direction of travel
+  ///
+  /// In fr, this message translates to:
+  /// **'Vers {station}'**
+  String towards(String station);
+
+  /// Countdown when the train leaves now
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenant'**
+  String get departingNow;
+
+  /// Countdown
+  ///
+  /// In fr, this message translates to:
+  /// **'dans {minutes} min'**
+  String inMinutes(int minutes);
+
+  /// Countdown
+  ///
+  /// In fr, this message translates to:
+  /// **'dans {hours} h {minutes}'**
+  String inHoursMinutes(int hours, int minutes);
+
+  /// Train label
+  ///
+  /// In fr, this message translates to:
+  /// **'Train {number}'**
+  String trainNumber(int number);
+
+  /// Before the next departure times
+  ///
+  /// In fr, this message translates to:
+  /// **'Ensuite'**
+  String get thenAt;
+
+  /// After the last train
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de train aujourd\'hui.'**
+  String get noMoreTrainsToday;
+
+  /// After the last train
+  ///
+  /// In fr, this message translates to:
+  /// **'Premier train demain à {time}'**
+  String firstTomorrow(String time);
+
+  /// Today's service
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaire de semaine'**
+  String get serviceWeekday;
+
+  /// Today's service
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaire du samedi'**
+  String get serviceSaturday;
+
+  /// Today's service
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaire du dimanche'**
+  String get serviceSunday;
+
+  /// Today's service on a holiday
+  ///
+  /// In fr, this message translates to:
+  /// **'{holiday} : horaire du dimanche'**
+  String serviceHoliday(String holiday);
+
+  /// Delay badge
+  ///
+  /// In fr, this message translates to:
+  /// **'+{minutes} min'**
+  String liveDelay(int minutes);
+
+  /// Live badge
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'heure'**
+  String get liveOnTime;
+
+  /// Live badge
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimé'**
+  String get liveCancelled;
+
+  /// Live status
+  ///
+  /// In fr, this message translates to:
+  /// **'Retard de {minutes} min à {station}'**
+  String liveDelayAt(int minutes, String station);
+
+  /// Live status
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'heure à {station}'**
+  String liveOnTimeAt(String station);
+
+  /// Live status
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier passage signalé vers {time}'**
+  String liveLastSeen(String time);
+
+  /// Live status
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de suivi en direct sur cette ligne : horaires théoriques.'**
+  String get liveNotTracked;
+
+  /// Live status
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune information en direct pour ce train.'**
+  String get liveNoReport;
+
+  /// Search field
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une gare'**
+  String get stationsSearchHint;
+
+  /// Empty search
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune gare ne correspond à « {query} ».'**
+  String stationsNoResult(String query);
+
+  /// Section
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get stationsFavorites;
+
+  /// Section
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les gares'**
+  String get stationsAll;
+
+  /// Tooltip
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get addFavorite;
+
+  /// Tooltip
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get removeFavorite;
+
+  /// Region
+  ///
+  /// In fr, this message translates to:
+  /// **'Banlieue de Tunis'**
+  String get regionTunis;
+
+  /// Region
+  ///
+  /// In fr, this message translates to:
+  /// **'Sahel'**
+  String get regionSahel;
+
+  /// Empty list
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun train ne part d\'ici dans ce sens aujourd\'hui.'**
+  String get stationNoDepartures;
+
+  /// Past departure
+  ///
+  /// In fr, this message translates to:
+  /// **'Parti'**
+  String get departed;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir sur la carte'**
+  String get seeOnMap;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher à l\'accueil'**
+  String get chooseThisStation;
+
+  /// Train state
+  ///
+  /// In fr, this message translates to:
+  /// **'En circulation'**
+  String get trainRunning;
+
+  /// Train state
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore parti'**
+  String get trainNotStarted;
+
+  /// Train state
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivé'**
+  String get trainArrived;
+
+  /// Train state
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne circule pas aujourd\'hui'**
+  String get trainNotToday;
+
+  /// Day code
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les jours'**
+  String get daysEveryDay;
+
+  /// Day code
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauf dimanches et fêtes'**
+  String get daysExceptSundays;
+
+  /// Day code
+  ///
+  /// In fr, this message translates to:
+  /// **'Dimanches et fêtes seulement'**
+  String get daysSundaysOnly;
+
+  /// Day code
+  ///
+  /// In fr, this message translates to:
+  /// **'Du lundi au vendredi, sauf fêtes'**
+  String get daysWeekdaysOnly;
+
+  /// Day code
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauf le samedi'**
+  String get daysExceptSaturdays;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre ce train'**
+  String get followTrain;
+
+  /// Follow sheet title
+  ///
+  /// In fr, this message translates to:
+  /// **'Me prévenir 10 minutes avant le départ de :'**
+  String get followPickStation;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous suivez le train {number}.'**
+  String followDone(int number);
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Train suivi, mais la notification de confirmation n\'a pas pu être envoyée.'**
+  String get followPushFailed;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de suivre ce train. Vérifiez votre connexion.'**
+  String get followFailed;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce train ne part plus d\'aucune gare aujourd\'hui.'**
+  String get followNoStop;
+
+  /// Map/train note
+  ///
+  /// In fr, this message translates to:
+  /// **'Position estimée d\'après l\'horaire'**
+  String get estimatedPosition;
+
+  /// Speed
+  ///
+  /// In fr, this message translates to:
+  /// **'{speed} km/h'**
+  String speedKmh(int speed);
+
+  /// Map summary
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun train en circulation} =1{1 train en circulation} other{{count} trains en circulation}}'**
+  String mapTrainsRunning(int count);
+
+  /// Tooltip
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get mapLocateMe;
+
+  /// Tab
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivis'**
+  String get myTrainsFollowed;
+
+  /// Tab
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get myTrainsNotifications;
+
+  /// Empty state
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne suivez aucun train.'**
+  String get noFollows;
+
+  /// Empty state
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez un train et touchez « Suivre ce train » pour être prévenu avant son départ.'**
+  String get noFollowsHint;
+
+  /// Follow list item
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ de {station} à {time}'**
+  String followReminder(String station, String time);
+
+  /// Follow list item
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel envoyé'**
+  String get followReminderSent;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Train retiré de vos suivis.'**
+  String get followRemoved;
+
+  /// Empty state
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification pour l\'instant.'**
+  String get noNotifications;
+
+  /// Error state
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger vos données. Vérifiez votre connexion.'**
+  String get dataError;
+
+  /// Filter
+  ///
+  /// In fr, this message translates to:
+  /// **'Banlieue'**
+  String get liveSuburban;
+
+  /// Filter
+  ///
+  /// In fr, this message translates to:
+  /// **'Grandes lignes'**
+  String get liveMainLines;
+
+  /// Error state
+  ///
+  /// In fr, this message translates to:
+  /// **'Le site de la SNCFT ne répond pas pour le moment.'**
+  String get liveUnreachable;
+
+  /// Error state
+  ///
+  /// In fr, this message translates to:
+  /// **'La SNCFT a renvoyé des données illisibles.'**
+  String get liveInvalid;
+
+  /// Empty state
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun train en circulation pour le moment.'**
+  String get liveEmpty;
+
+  /// Status
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu'**
+  String get liveStatusPlanned;
+
+  /// Status
+  ///
+  /// In fr, this message translates to:
+  /// **'En route'**
+  String get liveStatusRunning;
+
+  /// Status
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get liveStatusDone;
+
+  /// Arrival time
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée {time}'**
+  String liveArrival(String time);
+
+  /// Footer
+  ///
+  /// In fr, this message translates to:
+  /// **'Source : SNCFT, suivi des trains en temps réel'**
+  String get liveSource;
+
+  /// Explanation
+  ///
+  /// In fr, this message translates to:
+  /// **'Les jours fériés, les trains suivent l\'horaire du dimanche. Ce calendrier est mis à jour automatiquement, y compris les fêtes religieuses quand leur date est confirmée.'**
+  String get holidaysExplain;
+
+  /// Footer
+  ///
+  /// In fr, this message translates to:
+  /// **'Mis à jour le {date}'**
+  String holidaysUpdated(String date);
+
+  /// Warning
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier pas encore téléchargé : seuls les jours fériés à date fixe sont connus.'**
+  String get holidaysFixedOnly;
+
+  /// Badge
+  ///
+  /// In fr, this message translates to:
+  /// **'Date provisoire'**
+  String get holidaysTentative;
+
+  /// Badge
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get holidaysToday;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de mettre à jour le calendrier. Vérifiez votre connexion.'**
+  String get holidaysRefreshFailed;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier mis à jour.'**
+  String get holidaysRefreshed;
+
+  /// Form intro
+  ///
+  /// In fr, this message translates to:
+  /// **'Un retard, un train supprimé, un souci en gare ou dans l\'application ? Dites-nous ce qui s\'est passé.'**
+  String get reportIntro;
+
+  /// Field
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de problème'**
+  String get reportKind;
+
+  /// Option
+  ///
+  /// In fr, this message translates to:
+  /// **'Retard'**
+  String get reportKindDelay;
+
+  /// Option
+  ///
+  /// In fr, this message translates to:
+  /// **'Train supprimé'**
+  String get reportKindCancellation;
+
+  /// Option
+  ///
+  /// In fr, this message translates to:
+  /// **'Problème en gare'**
+  String get reportKindStation;
+
+  /// Option
+  ///
+  /// In fr, this message translates to:
+  /// **'Problème dans l\'application'**
+  String get reportKindApp;
+
+  /// Option
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get reportKindOther;
+
+  /// Field
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro du train (facultatif)'**
+  String get reportTrain;
+
+  /// Field
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get reportMessage;
+
+  /// Field hint
+  ///
+  /// In fr, this message translates to:
+  /// **'Que s\'est-il passé ? Où et quand ?'**
+  String get reportMessageHint;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un type de problème.'**
+  String get errKindRequired;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Un numéro de train ne contient que des chiffres, par exemple 161.'**
+  String get errTrainNumber;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez le problème en au moins 10 caractères.'**
+  String get errMessageShort;
+
+  /// Validation
+  ///
+  /// In fr, this message translates to:
+  /// **'1000 caractères au maximum.'**
+  String get errMessageLong;
+
+  /// Button
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get reportSend;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci ! Votre signalement a bien été envoyé.'**
+  String get reportSent;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'envoi a échoué. Vérifiez votre connexion et réessayez.'**
+  String get reportFailed;
+
+  /// Button and title
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get profileEdit;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil enregistré.'**
+  String get profileSaved;
+
+  /// Snackbar
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'enregistrer. Vérifiez votre connexion.'**
+  String get profileSaveFailed;
+
+  /// Profile stat
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune gare favorite} =1{1 gare favorite} other{{count} gares favorites}}'**
+  String profileFavoritesCount(int count);
+
+  /// Profile stat
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun train suivi} =1{1 train suivi} other{{count} trains suivis}}'**
+  String profileFollowsCount(int count);
+
+  /// Android notification channel
+  ///
+  /// In fr, this message translates to:
+  /// **'Trains suivis'**
+  String get notifChannelName;
+
+  /// Android notification channel
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmations et rappels avant le départ des trains que vous suivez.'**
+  String get notifChannelDescription;
+
+  /// About
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires : version {version}, {source}'**
+  String aboutTimetableVersion(String version, String source);
+
+  /// Timetable source
+  ///
+  /// In fr, this message translates to:
+  /// **'intégrée à l\'application'**
+  String get sourceBundled;
+
+  /// Timetable source
+  ///
+  /// In fr, this message translates to:
+  /// **'copie sur le téléphone'**
+  String get sourceCache;
+
+  /// Timetable source
+  ///
+  /// In fr, this message translates to:
+  /// **'Cloud Firestore'**
+  String get sourceFirestore;
+
+  /// About
+  ///
+  /// In fr, this message translates to:
+  /// **'Valables du {from} au {to}'**
+  String aboutValidity(String from, String to);
+
+  /// About
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours fériés : calendrier public Google des fêtes tunisiennes.'**
+  String get aboutHolidaySource;
+
+  /// About
+  ///
+  /// In fr, this message translates to:
+  /// **'En direct : suivi des trains de la SNCFT.'**
+  String get aboutLiveSource;
+
+  /// About
+  ///
+  /// In fr, this message translates to:
+  /// **'Application étudiante, non officielle. Les positions sur la carte sont estimées.'**
+  String get aboutDisclaimer;
+
+  /// Above the banner
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicité'**
+  String get adLabel;
 }
 
 class _AppLocalizationsDelegate

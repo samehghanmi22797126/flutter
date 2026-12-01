@@ -227,17 +227,14 @@ void main() {
     final auth = FakeAuthRepository(signedIn: testUser);
     setDeviceLocale(tester, const Locale('en'));
     await pumpApp(tester, auth: auth);
-    await tester.tap(
-      find.descendant(
-        of: find.byType(BottomNavigationBar),
-        matching: find.text('Profile'),
-      ),
-    );
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('My profile'));
     await tester.pumpAndSettle();
     expect(find.text('Amel'), findsOneWidget);
     expect(find.text('amel@example.com'), findsOneWidget);
 
-    await tester.tap(find.text('Sign out'));
+    await tapVisible(tester, find.widgetWithText(OutlinedButton, 'Sign out'));
     await tester.pumpAndSettle();
     expect(auth.user, isNull);
     expect(find.byType(LoginScreen), findsOneWidget);

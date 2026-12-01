@@ -1,18 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The frame around the four tabs: the bottom navigation bar.
 /// Each tab screen brings its own app bar (see `TabScaffold`).
-class MainShell extends StatelessWidget {
+class MainShell extends ConsumerWidget {
   const MainShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final unread =
+        ref.watch(notificationsProvider).value?.where((n) => !n.read).length ??
+        0;
     return Scaffold(
       body: shell,
       bottomNavigationBar: BottomNavigationBar(
@@ -38,9 +43,17 @@ class MainShell extends StatelessWidget {
             label: l10n.navMap,
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.person_outline),
-            activeIcon: const Icon(Icons.person),
-            label: l10n.navProfile,
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text('$unread'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
+            activeIcon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text('$unread'),
+              child: const Icon(Icons.notifications),
+            ),
+            label: l10n.navMyTrains,
           ),
         ],
       ),

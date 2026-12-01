@@ -1,10 +1,90 @@
 rules_version = '2';
 
-// Locked until the data model is written: no client can read or write.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // The timetable is maintained by one dedicated Firebase account, used by
+    // tools/seed_firestore.py. Nobody else can change it.
+    function isTimetableEditor() {
+      return signedIn() && request.auth.uid == 'TIMETABLE_EDITOR_UID';
+    }
+
+    function onlyChanges(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    // Timetable: public, read-only for the app.
+    match /meta/{doc} {
+      allow read: if true;
+      allow write: if isTimetableEditor();
+    }
+    match /lines/{lineId} {
+      allow read: if true;
+      allow write: if isTimetableEditor();
+    }
+    match /stations/{stationId} {
+      allow read: if true;
+      allow write: if isTimetableEditor();
+    }
+    match /trains/{trainId} {
+      allow read: if true;
+      allow write: if isTimetableEditor();
+    }
+
+    // A user's profile, readable and writable only by that user.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && (!('fcmTokens' in request.resource.data) || request.resource.data.fcmTokens is list)
+        && (!('favoriteStations' in request.resource.data)
+            || (request.resource.data.favoriteStations is list
+                && request.resource.data.favoriteStations.size() <= 50));
+      allow delete: if false;
+
+      // Trains the user follows. The notification backend reads them with
+      // its service account to send the reminders.
+      match /follows/{followId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasAll(['line', 'number', 'station', 'notifyAt'])
+          && request.resource.data.line is string
+          && request.resource.data.number is int
+          && request.resource.data.station is string
+          && request.resource.data.notifyAt is timestamp
+          && request.resource.data.notified == false;
+        allow update: if false;
+      }
+
+      // Notifications the backend sent. The app may only mark them read.
+      match /notifications/{notificationId} {
+        allow read, delete: if isOwner(uid);
+        allow update: if isOwner(uid) && onlyChanges(['read'])
+          && request.resource.data.read is bool;
+        allow create: if false;
+      }
+    }
+
+    // Problems reported by users. A user sees only their own reports.
+    match /reports/{reportId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.kind in ['delay', 'cancellation', 'station', 'app', 'other']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
     }
   }
 }

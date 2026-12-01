@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/auth.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../router/app_router.dart';
@@ -9,16 +10,33 @@ import '../../router/app_router.dart';
 /// The layout of a tab's top screen: an app bar with the menu and theme
 /// buttons, and the drawer.
 class TabScaffold extends StatelessWidget {
-  const TabScaffold({super.key, required this.title, required this.body});
+  const TabScaffold({
+    super.key,
+    required this.title,
+    required this.body,
+    this.bottom,
+    this.actions = const [],
+    this.floatingActionButton,
+  });
 
   final String title;
   final Widget body;
 
+  /// A TabBar under the title.
+  final PreferredSizeWidget? bottom;
+  final List<Widget> actions;
+  final Widget? floatingActionButton;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: const [ThemeToggleButton()]),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [...actions, const ThemeToggleButton()],
+        bottom: bottom,
+      ),
       drawer: const AppDrawer(),
+      floatingActionButton: floatingActionButton,
       body: body,
     );
   }
@@ -51,18 +69,29 @@ class ThemeToggleButton extends ConsumerWidget {
   }
 }
 
-class AppDrawer extends StatelessWidget {
+class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final user = ref.watch(authStateProvider).value;
+    final name = (user?.displayName?.trim().isNotEmpty ?? false)
+        ? user!.displayName!.trim()
+        : l10n.profileNoName;
 
     void open(String route) {
       Navigator.of(context).pop(); // close the drawer first
       context.pushNamed(route);
     }
+
+    Widget item(IconData icon, String label, String route) => ListTile(
+      leading: Icon(icon),
+      title: Text(label),
+      onTap: () => open(route),
+    );
 
     return Drawer(
       child: ListView(
@@ -70,64 +99,72 @@ class AppDrawer extends StatelessWidget {
         children: [
           DrawerHeader(
             decoration: BoxDecoration(color: colors.primaryContainer),
-            child: Align(
-              alignment: AlignmentDirectional.bottomStart,
-              child: Row(
-                children: [
-                  Icon(Icons.train, size: 40, color: colors.onPrimaryContainer),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      l10n.appTitle,
-                      style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(color: colors.onPrimaryContainer),
+            child: InkWell(
+              onTap: () => open(Routes.profile),
+              child: Align(
+                alignment: AlignmentDirectional.bottomStart,
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 26,
+                      backgroundColor: colors.primary,
+                      foregroundImage: user?.photoUrl == null
+                          ? null
+                          : NetworkImage(user!.photoUrl!),
+                      child: Text(
+                        name.characters.first.toUpperCase(),
+                        style: TextStyle(color: colors.onPrimary, fontSize: 22),
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: colors.onPrimaryContainer,
+                            ),
+                          ),
+                          if (user?.email case final email?)
+                            Text(
+                              email,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textDirection: TextDirection.ltr,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onPrimaryContainer,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
+          item(Icons.person_outline, l10n.menuProfile, Routes.profile),
+          item(Icons.sensors, l10n.menuLive, Routes.live),
+          item(Icons.event_outlined, l10n.menuHolidays, Routes.holidays),
+          item(Icons.report_outlined, l10n.menuReport, Routes.report),
+          const Divider(),
+          item(Icons.settings_outlined, l10n.menuSettings, Routes.settings),
+          item(Icons.info_outline, l10n.menuAbout, Routes.about),
+          const Divider(),
           ListTile(
-            leading: const Icon(Icons.settings_outlined),
-            title: Text(l10n.menuSettings),
-            onTap: () => open(Routes.settings),
-          ),
-          ListTile(
-            leading: const Icon(Icons.info_outline),
-            title: Text(l10n.menuAbout),
-            onTap: () => open(Routes.about),
+            leading: const Icon(Icons.logout),
+            title: Text(l10n.actionSignOut),
+            onTap: () {
+              Navigator.of(context).pop();
+              ref.read(authRepositoryProvider).signOut();
+            },
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Placeholder body for the screens that are not built yet.
-class ComingSoon extends StatelessWidget {
-  const ComingSoon({super.key, required this.icon});
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 64, color: colors.outline),
-            const SizedBox(height: 16),
-            Text(
-              AppLocalizations.of(context).comingSoon,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge
-                  ?.copyWith(color: colors.onSurfaceVariant),
-            ),
-          ],
-        ),
       ),
     );
   }

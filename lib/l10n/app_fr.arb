@@ -60,10 +60,6 @@
   "@languageSystem": {
     "description": "Language option: follow the device language"
   },
-  "comingSoon": "Cet écran arrive bientôt.",
-  "@comingSoon": {
-    "description": "Shown on screens that are not built yet"
-  },
   "aboutDescription": "Les prochains trains de banlieue SNCFT autour de Tunis et au Sahel.",
   "@aboutDescription": {
     "description": "Short description on the about screen"
@@ -252,5 +248,657 @@
   "loading": "Chargement…",
   "@loading": {
     "description": "Accessibility label of the splash screen"
+  },
+  "navMyTrains": "Mes trains",
+  "@navMyTrains": {
+    "description": "Bottom navigation tab"
+  },
+  "menuProfile": "Mon profil",
+  "@menuProfile": {
+    "description": "Drawer item"
+  },
+  "menuLive": "Trains en direct",
+  "@menuLive": {
+    "description": "Drawer item and screen title"
+  },
+  "menuHolidays": "Jours fériés",
+  "@menuHolidays": {
+    "description": "Drawer item and screen title"
+  },
+  "menuReport": "Signaler un problème",
+  "@menuReport": {
+    "description": "Drawer item and screen title"
+  },
+  "actionRetry": "Réessayer",
+  "@actionRetry": {
+    "description": "Button"
+  },
+  "actionCancel": "Annuler",
+  "@actionCancel": {
+    "description": "Button"
+  },
+  "actionSave": "Enregistrer",
+  "@actionSave": {
+    "description": "Button"
+  },
+  "actionDelete": "Supprimer",
+  "@actionDelete": {
+    "description": "Button"
+  },
+  "homeNearest": "Gare la plus proche",
+  "@homeNearest": {
+    "description": "Home header"
+  },
+  "homeChosen": "Gare choisie",
+  "@homeChosen": {
+    "description": "Home header"
+  },
+  "homeDistance": "à {distance} · {minutes} min à pied",
+  "@homeDistance": {
+    "description": "Distance to the station",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeChangeStation": "Changer de gare",
+  "@homeChangeStation": {
+    "description": "Button"
+  },
+  "homeUseNearest": "La plus proche",
+  "@homeUseNearest": {
+    "description": "Button: go back to the nearest station"
+  },
+  "homeLocating": "Recherche de votre position…",
+  "@homeLocating": {
+    "description": "Shown while locating"
+  },
+  "homePickStation": "Choisir une gare",
+  "@homePickStation": {
+    "description": "Button and title"
+  },
+  "locationServiceOff": "La localisation est désactivée sur votre téléphone.",
+  "@locationServiceOff": {
+    "description": "Location problem"
+  },
+  "locationDenied": "L'application n'a pas accès à votre position.",
+  "@locationDenied": {
+    "description": "Location problem"
+  },
+  "locationUnavailable": "Votre position est introuvable pour le moment.",
+  "@locationUnavailable": {
+    "description": "Location problem"
+  },
+  "locationExplain": "Choisissez une gare, ou autorisez la localisation pour voir la plus proche.",
+  "@locationExplain": {
+    "description": "Location help"
+  },
+  "locationOpenSettings": "Ouvrir les réglages",
+  "@locationOpenSettings": {
+    "description": "Button"
+  },
+  "towards": "Vers {station}",
+  "@towards": {
+    "description": "Direction of travel",
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "departingNow": "Maintenant",
+  "@departingNow": {
+    "description": "Countdown when the train leaves now"
+  },
+  "inMinutes": "dans {minutes} min",
+  "@inMinutes": {
+    "description": "Countdown",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "inHoursMinutes": "dans {hours} h {minutes}",
+  "@inHoursMinutes": {
+    "description": "Countdown",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trainNumber": "Train {number}",
+  "@trainNumber": {
+    "description": "Train label",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "thenAt": "Ensuite",
+  "@thenAt": {
+    "description": "Before the next departure times"
+  },
+  "noMoreTrainsToday": "Plus de train aujourd'hui.",
+  "@noMoreTrainsToday": {
+    "description": "After the last train"
+  },
+  "firstTomorrow": "Premier train demain à {time}",
+  "@firstTomorrow": {
+    "description": "After the last train",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceWeekday": "Horaire de semaine",
+  "@serviceWeekday": {
+    "description": "Today's service"
+  },
+  "serviceSaturday": "Horaire du samedi",
+  "@serviceSaturday": {
+    "description": "Today's service"
+  },
+  "serviceSunday": "Horaire du dimanche",
+  "@serviceSunday": {
+    "description": "Today's service"
+  },
+  "serviceHoliday": "{holiday} : horaire du dimanche",
+  "@serviceHoliday": {
+    "description": "Today's service on a holiday",
+    "placeholders": {
+      "holiday": {
+        "type": "String"
+      }
+    }
+  },
+  "liveDelay": "+{minutes} min",
+  "@liveDelay": {
+    "description": "Delay badge",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "liveOnTime": "À l'heure",
+  "@liveOnTime": {
+    "description": "Live badge"
+  },
+  "liveCancelled": "Supprimé",
+  "@liveCancelled": {
+    "description": "Live badge"
+  },
+  "liveDelayAt": "Retard de {minutes} min à {station}",
+  "@liveDelayAt": {
+    "description": "Live status",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "liveOnTimeAt": "À l'heure à {station}",
+  "@liveOnTimeAt": {
+    "description": "Live status",
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "liveLastSeen": "Dernier passage signalé vers {time}",
+  "@liveLastSeen": {
+    "description": "Live status",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNotTracked": "Pas de suivi en direct sur cette ligne : horaires théoriques.",
+  "@liveNotTracked": {
+    "description": "Live status"
+  },
+  "liveNoReport": "Aucune information en direct pour ce train.",
+  "@liveNoReport": {
+    "description": "Live status"
+  },
+  "stationsSearchHint": "Rechercher une gare",
+  "@stationsSearchHint": {
+    "description": "Search field"
+  },
+  "stationsNoResult": "Aucune gare ne correspond à « {query} ».",
+  "@stationsNoResult": {
+    "description": "Empty search",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "stationsFavorites": "Favoris",
+  "@stationsFavorites": {
+    "description": "Section"
+  },
+  "stationsAll": "Toutes les gares",
+  "@stationsAll": {
+    "description": "Section"
+  },
+  "addFavorite": "Ajouter aux favoris",
+  "@addFavorite": {
+    "description": "Tooltip"
+  },
+  "removeFavorite": "Retirer des favoris",
+  "@removeFavorite": {
+    "description": "Tooltip"
+  },
+  "regionTunis": "Banlieue de Tunis",
+  "@regionTunis": {
+    "description": "Region"
+  },
+  "regionSahel": "Sahel",
+  "@regionSahel": {
+    "description": "Region"
+  },
+  "stationNoDepartures": "Aucun train ne part d'ici dans ce sens aujourd'hui.",
+  "@stationNoDepartures": {
+    "description": "Empty list"
+  },
+  "departed": "Parti",
+  "@departed": {
+    "description": "Past departure"
+  },
+  "seeOnMap": "Voir sur la carte",
+  "@seeOnMap": {
+    "description": "Button"
+  },
+  "chooseThisStation": "Afficher à l'accueil",
+  "@chooseThisStation": {
+    "description": "Button"
+  },
+  "trainRunning": "En circulation",
+  "@trainRunning": {
+    "description": "Train state"
+  },
+  "trainNotStarted": "Pas encore parti",
+  "@trainNotStarted": {
+    "description": "Train state"
+  },
+  "trainArrived": "Arrivé",
+  "@trainArrived": {
+    "description": "Train state"
+  },
+  "trainNotToday": "Ne circule pas aujourd'hui",
+  "@trainNotToday": {
+    "description": "Train state"
+  },
+  "daysEveryDay": "Tous les jours",
+  "@daysEveryDay": {
+    "description": "Day code"
+  },
+  "daysExceptSundays": "Sauf dimanches et fêtes",
+  "@daysExceptSundays": {
+    "description": "Day code"
+  },
+  "daysSundaysOnly": "Dimanches et fêtes seulement",
+  "@daysSundaysOnly": {
+    "description": "Day code"
+  },
+  "daysWeekdaysOnly": "Du lundi au vendredi, sauf fêtes",
+  "@daysWeekdaysOnly": {
+    "description": "Day code"
+  },
+  "daysExceptSaturdays": "Sauf le samedi",
+  "@daysExceptSaturdays": {
+    "description": "Day code"
+  },
+  "followTrain": "Suivre ce train",
+  "@followTrain": {
+    "description": "Button"
+  },
+  "followPickStation": "Me prévenir 10 minutes avant le départ de :",
+  "@followPickStation": {
+    "description": "Follow sheet title"
+  },
+  "followDone": "Vous suivez le train {number}.",
+  "@followDone": {
+    "description": "Snackbar",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "followPushFailed": "Train suivi, mais la notification de confirmation n'a pas pu être envoyée.",
+  "@followPushFailed": {
+    "description": "Snackbar"
+  },
+  "followFailed": "Impossible de suivre ce train. Vérifiez votre connexion.",
+  "@followFailed": {
+    "description": "Snackbar"
+  },
+  "followNoStop": "Ce train ne part plus d'aucune gare aujourd'hui.",
+  "@followNoStop": {
+    "description": "Snackbar"
+  },
+  "estimatedPosition": "Position estimée d'après l'horaire",
+  "@estimatedPosition": {
+    "description": "Map/train note"
+  },
+  "speedKmh": "{speed} km/h",
+  "@speedKmh": {
+    "description": "Speed",
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "mapTrainsRunning": "{count, plural, =0{Aucun train en circulation} =1{1 train en circulation} other{{count} trains en circulation}}",
+  "@mapTrainsRunning": {
+    "description": "Map summary",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLocateMe": "Ma position",
+  "@mapLocateMe": {
+    "description": "Tooltip"
+  },
+  "myTrainsFollowed": "Suivis",
+  "@myTrainsFollowed": {
+    "description": "Tab"
+  },
+  "myTrainsNotifications": "Notifications",
+  "@myTrainsNotifications": {
+    "description": "Tab"
+  },
+  "noFollows": "Vous ne suivez aucun train.",
+  "@noFollows": {
+    "description": "Empty state"
+  },
+  "noFollowsHint": "Ouvrez un train et touchez « Suivre ce train » pour être prévenu avant son départ.",
+  "@noFollowsHint": {
+    "description": "Empty state"
+  },
+  "followReminder": "Départ de {station} à {time}",
+  "@followReminder": {
+    "description": "Follow list item",
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "followReminderSent": "Rappel envoyé",
+  "@followReminderSent": {
+    "description": "Follow list item"
+  },
+  "followRemoved": "Train retiré de vos suivis.",
+  "@followRemoved": {
+    "description": "Snackbar"
+  },
+  "noNotifications": "Aucune notification pour l'instant.",
+  "@noNotifications": {
+    "description": "Empty state"
+  },
+  "dataError": "Impossible de charger vos données. Vérifiez votre connexion.",
+  "@dataError": {
+    "description": "Error state"
+  },
+  "liveSuburban": "Banlieue",
+  "@liveSuburban": {
+    "description": "Filter"
+  },
+  "liveMainLines": "Grandes lignes",
+  "@liveMainLines": {
+    "description": "Filter"
+  },
+  "liveUnreachable": "Le site de la SNCFT ne répond pas pour le moment.",
+  "@liveUnreachable": {
+    "description": "Error state"
+  },
+  "liveInvalid": "La SNCFT a renvoyé des données illisibles.",
+  "@liveInvalid": {
+    "description": "Error state"
+  },
+  "liveEmpty": "Aucun train en circulation pour le moment.",
+  "@liveEmpty": {
+    "description": "Empty state"
+  },
+  "liveStatusPlanned": "Prévu",
+  "@liveStatusPlanned": {
+    "description": "Status"
+  },
+  "liveStatusRunning": "En route",
+  "@liveStatusRunning": {
+    "description": "Status"
+  },
+  "liveStatusDone": "Terminé",
+  "@liveStatusDone": {
+    "description": "Status"
+  },
+  "liveArrival": "Arrivée {time}",
+  "@liveArrival": {
+    "description": "Arrival time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSource": "Source : SNCFT, suivi des trains en temps réel",
+  "@liveSource": {
+    "description": "Footer"
+  },
+  "holidaysExplain": "Les jours fériés, les trains suivent l'horaire du dimanche. Ce calendrier est mis à jour automatiquement, y compris les fêtes religieuses quand leur date est confirmée.",
+  "@holidaysExplain": {
+    "description": "Explanation"
+  },
+  "holidaysUpdated": "Mis à jour le {date}",
+  "@holidaysUpdated": {
+    "description": "Footer",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "holidaysFixedOnly": "Calendrier pas encore téléchargé : seuls les jours fériés à date fixe sont connus.",
+  "@holidaysFixedOnly": {
+    "description": "Warning"
+  },
+  "holidaysTentative": "Date provisoire",
+  "@holidaysTentative": {
+    "description": "Badge"
+  },
+  "holidaysToday": "Aujourd'hui",
+  "@holidaysToday": {
+    "description": "Badge"
+  },
+  "holidaysRefreshFailed": "Impossible de mettre à jour le calendrier. Vérifiez votre connexion.",
+  "@holidaysRefreshFailed": {
+    "description": "Snackbar"
+  },
+  "holidaysRefreshed": "Calendrier mis à jour.",
+  "@holidaysRefreshed": {
+    "description": "Snackbar"
+  },
+  "reportIntro": "Un retard, un train supprimé, un souci en gare ou dans l'application ? Dites-nous ce qui s'est passé.",
+  "@reportIntro": {
+    "description": "Form intro"
+  },
+  "reportKind": "Type de problème",
+  "@reportKind": {
+    "description": "Field"
+  },
+  "reportKindDelay": "Retard",
+  "@reportKindDelay": {
+    "description": "Option"
+  },
+  "reportKindCancellation": "Train supprimé",
+  "@reportKindCancellation": {
+    "description": "Option"
+  },
+  "reportKindStation": "Problème en gare",
+  "@reportKindStation": {
+    "description": "Option"
+  },
+  "reportKindApp": "Problème dans l'application",
+  "@reportKindApp": {
+    "description": "Option"
+  },
+  "reportKindOther": "Autre",
+  "@reportKindOther": {
+    "description": "Option"
+  },
+  "reportTrain": "Numéro du train (facultatif)",
+  "@reportTrain": {
+    "description": "Field"
+  },
+  "reportMessage": "Description",
+  "@reportMessage": {
+    "description": "Field"
+  },
+  "reportMessageHint": "Que s'est-il passé ? Où et quand ?",
+  "@reportMessageHint": {
+    "description": "Field hint"
+  },
+  "errKindRequired": "Choisissez un type de problème.",
+  "@errKindRequired": {
+    "description": "Validation"
+  },
+  "errTrainNumber": "Un numéro de train ne contient que des chiffres, par exemple 161.",
+  "@errTrainNumber": {
+    "description": "Validation"
+  },
+  "errMessageShort": "Décrivez le problème en au moins 10 caractères.",
+  "@errMessageShort": {
+    "description": "Validation"
+  },
+  "errMessageLong": "1000 caractères au maximum.",
+  "@errMessageLong": {
+    "description": "Validation"
+  },
+  "reportSend": "Envoyer",
+  "@reportSend": {
+    "description": "Button"
+  },
+  "reportSent": "Merci ! Votre signalement a bien été envoyé.",
+  "@reportSent": {
+    "description": "Snackbar"
+  },
+  "reportFailed": "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
+  "@reportFailed": {
+    "description": "Snackbar"
+  },
+  "profileEdit": "Modifier le profil",
+  "@profileEdit": {
+    "description": "Button and title"
+  },
+  "profileSaved": "Profil enregistré.",
+  "@profileSaved": {
+    "description": "Snackbar"
+  },
+  "profileSaveFailed": "Impossible d'enregistrer. Vérifiez votre connexion.",
+  "@profileSaveFailed": {
+    "description": "Snackbar"
+  },
+  "profileFavoritesCount": "{count, plural, =0{Aucune gare favorite} =1{1 gare favorite} other{{count} gares favorites}}",
+  "@profileFavoritesCount": {
+    "description": "Profile stat",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileFollowsCount": "{count, plural, =0{Aucun train suivi} =1{1 train suivi} other{{count} trains suivis}}",
+  "@profileFollowsCount": {
+    "description": "Profile stat",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifChannelName": "Trains suivis",
+  "@notifChannelName": {
+    "description": "Android notification channel"
+  },
+  "notifChannelDescription": "Confirmations et rappels avant le départ des trains que vous suivez.",
+  "@notifChannelDescription": {
+    "description": "Android notification channel"
+  },
+  "aboutTimetableVersion": "Horaires : version {version}, {source}",
+  "@aboutTimetableVersion": {
+    "description": "About",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBundled": "intégrée à l'application",
+  "@sourceBundled": {
+    "description": "Timetable source"
+  },
+  "sourceCache": "copie sur le téléphone",
+  "@sourceCache": {
+    "description": "Timetable source"
+  },
+  "sourceFirestore": "Cloud Firestore",
+  "@sourceFirestore": {
+    "description": "Timetable source"
+  },
+  "aboutValidity": "Valables du {from} au {to}",
+  "@aboutValidity": {
+    "description": "About",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutHolidaySource": "Jours fériés : calendrier public Google des fêtes tunisiennes.",
+  "@aboutHolidaySource": {
+    "description": "About"
+  },
+  "aboutLiveSource": "En direct : suivi des trains de la SNCFT.",
+  "@aboutLiveSource": {
+    "description": "About"
+  },
+  "aboutDisclaimer": "Application étudiante, non officielle. Les positions sur la carte sont estimées.",
+  "@aboutDisclaimer": {
+    "description": "About"
+  },
+  "adLabel": "Publicité",
+  "@adLabel": {
+    "description": "Above the banner"
   }
 }

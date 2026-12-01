@@ -1,0 +1,66 @@
+station,lat,lon,source
+Tunis Ville,36.79525,10.18058,osm Gare de Tunis
+Tunis,36.79525,10.18058,osm Gare de Tunis
+Jebel Jelloud,36.77250,10.20960,osm
+Megrine Ryadh,36.77032,10.22314,osm
+Megrine,36.76850,10.23359,osm
+Sidi Rezig,36.76733,10.24455,osm
+Lycee Rades,36.76679,10.26088,osm Lycée Technique Radès
+Rades,36.76859,10.27048,osm
+Rades Meliane,36.76313,10.28417,osm
+Ez-Zahra,36.74688,10.30703,osm
+Lycee Ezzahra,36.73915,10.31792,osm
+Bou Kornine,36.73486,10.32389,osm
+Hammam Lif,36.72938,10.33455,osm
+Arret du Stade,36.72361,10.34834,osm
+Tahar Sfar,36.71765,10.35961,osm
+Hammam Chatt,36.71367,10.36937,osm
+Bir El Bey,36.71034,10.37849,osm
+Borj Cedria,36.70358,10.39756,osm
+Erriadh,36.69954,10.41480,osm
+Saida Manoubia,36.78706,10.16562,osm Saïda Mannoubia
+Sayada Mannoubia,36.78706,10.16562,osm Saïda Mannoubia
+Ennajah,36.79321,10.15473,osm
+Ettayarane,36.79211,10.13892,osm Ettayaran-Ezzouhour 1
+Ezzouhour,36.78770,10.12771,osm Ezzouhour 2
+Al Hrairiya,36.78379,10.11548,osm El Hraïria
+Bougatfa,36.78010,10.10182,osm Bougatfa-Sidi Hassine
+Mellassine,36.79655,10.15589,osm
+Erraoudha,,,estimated from the timetable: the OSM "Cité Erraoudha" halt sits 370 m from Le Bardo, which trains take 6 min to cover
+Le Bardo,36.80721,10.13523,osm
+El Bortal,36.81181,10.11594,osm
+Mannouba,,,estimated from the timetable between its neighbours
+Les Orangers,36.81857,10.08588,osm
+Gobaa,36.82019,10.07506,osm Gobaâ
+Gobaa Ville,36.82185,10.06281,estimated: end of the Gobaâ yard tracks
+Sousse Bab Jedid,35.82291,10.64150,osm
+Sousse Med.V,35.81628,10.64335,osm Sousse Mohamed V
+Sousse Sud,35.80019,10.64991,osm
+Sousse Z.Ind,35.78210,10.66860,osm Sousse Zone Industrielle Sidi Abdelhamid
+Sahline Ville,35.75914,10.70312,osm
+Sahline Sabkha,35.75746,10.71716,osm Sahline Sebkha
+Les Hôtels,35.76010,10.74487,osm Les Hôtels Monastir
+L'Aéroport,35.76264,10.75454,osm Aéroport Monastir
+La Faculté,35.75939,10.80703,osm Faculté 1
+Monastir,35.77085,10.82611,osm
+Monastir Z.Ind,35.73970,10.82034,osm
+Frina,35.73063,10.81267,osm
+Khniss-Bembla,35.70894,10.81252,osm
+K.Méd. Bennane,35.67992,10.84268,osm Ksibet El Mediouni / Bennane
+Bouhjar,35.67224,10.86783,osm
+Lamta,35.67016,10.88251,osm
+Sayada,35.66612,10.88815,osm
+Ksar Hellal Z.Ind,35.65174,10.89866,osm
+Ksar Hellal,35.64491,10.90102,osm
+Moknine Gribâa,35.63791,10.90699,osm
+Moknine,35.63124,10.91572,osm
+Moknine Z.Ind,35.63079,10.93152,osm
+Téboulba Z.Ind,35.63365,10.94350,osm
+Téboulba,35.63785,10.96123,osm
+Békalta,35.61506,10.98955,osm
+Baghdadi,35.56954,11.01839,osm
+Mahdia Z.Touris,35.53686,11.02743,osm Mahdia Zone Touristique
+Sidi Messoud,35.52113,11.02734,osm Sidi Masaoud
+Borj El Arif,35.50616,11.03032,osm Borj Arif
+Ezzahra,35.50002,11.04825,osm
+Mahdia,35.50071,11.06422,osm

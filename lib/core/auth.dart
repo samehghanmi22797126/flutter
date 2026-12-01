@@ -64,6 +64,11 @@ abstract interface class AuthRepository {
   Future<bool> signInWithGoogle();
 
   Future<void> signOut();
+
+  /// The signed-in user's ID token, to call the notification backend.
+  Future<String?> idToken();
+
+  Future<void> updateDisplayName(String name);
 }
 
 class FirebaseAuthRepository implements AuthRepository {
@@ -153,6 +158,13 @@ class FirebaseAuthRepository implements AuthRepository {
     if (_googleReady != null) await _google.signOut();
     await _auth.signOut();
   }
+
+  @override
+  Future<String?> idToken() async => _auth.currentUser?.getIdToken();
+
+  @override
+  Future<void> updateDisplayName(String name) =>
+      _guard(() async => _auth.currentUser?.updateDisplayName(name));
 
   Future<void> _guard(Future<void> Function() action) async {
     try {

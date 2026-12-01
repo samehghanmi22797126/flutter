@@ -44,6 +44,17 @@ dependencies:
     sdk: flutter
   firebase_auth: ^7.1.0
   google_sign_in: ^7.2.0
+  cloud_firestore: ^7.2.0
+  firebase_messaging: ^17.1.0
+  flutter_local_notifications: ^23.0.4
+  http: ^1.6.0
+  geolocator: ^14.1.2
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  google_mobile_ads: ^9.2.0
+  lottie: ^3.8.2
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +79,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/lottie/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

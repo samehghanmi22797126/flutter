@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth.dart';
+import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
-import '../shell/tab_scaffold.dart';
+import '../../router/app_router.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -13,25 +15,35 @@ class ProfileScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final user = ref.watch(authStateProvider).value;
-    final name = (user?.displayName?.trim().isNotEmpty ?? false)
+    final profile = ref.watch(profileProvider).value;
+    final follows = ref.watch(followsProvider).value ?? const [];
+    final profileName = profile?.name.trim() ?? '';
+    final name = profileName.isNotEmpty
+        ? profileName
+        : (user?.displayName?.trim().isNotEmpty ?? false)
         ? user!.displayName!.trim()
         : l10n.profileNoName;
     final photoUrl = user?.photoUrl;
 
-    return TabScaffold(
-      title: l10n.navProfile,
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navProfile)),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
           Center(
-            child: CircleAvatar(
-              radius: 44,
-              backgroundColor: theme.colorScheme.primaryContainer,
-              foregroundImage: photoUrl == null ? null : NetworkImage(photoUrl),
-              child: Text(
-                name.characters.first.toUpperCase(),
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: theme.colorScheme.onPrimaryContainer,
+            child: Hero(
+              tag: 'profile-avatar',
+              child: CircleAvatar(
+                radius: 44,
+                backgroundColor: theme.colorScheme.primaryContainer,
+                foregroundImage: photoUrl == null
+                    ? null
+                    : NetworkImage(photoUrl),
+                child: Text(
+                  name.characters.first.toUpperCase(),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: theme.colorScheme.onPrimaryContainer,
+                  ),
                 ),
               ),
             ),
@@ -51,7 +63,32 @@ class ProfileScreen extends ConsumerWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 24),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.star_outline),
+                  title: Text(
+                    l10n.profileFavoritesCount(
+                      profile?.favoriteStations.length ?? 0,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.notifications_active_outlined),
+                  title: Text(l10n.profileFollowsCount(follows.length)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          FilledButton.tonalIcon(
+            onPressed: () => context.pushNamed(Routes.editProfile),
+            icon: const Icon(Icons.edit_outlined),
+            label: Text(l10n.profileEdit),
+          ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             // The router goes back to the login screen once signed out.
             onPressed: () => ref.read(authRepositoryProvider).signOut(),
