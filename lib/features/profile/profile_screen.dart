@@ -31,19 +31,14 @@ class ProfileScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(24),
         children: [
           Center(
-            child: Hero(
-              tag: 'profile-avatar',
-              child: CircleAvatar(
-                radius: 44,
-                backgroundColor: theme.colorScheme.primaryContainer,
-                foregroundImage: photoUrl == null
-                    ? null
-                    : NetworkImage(photoUrl),
-                child: Text(
-                  name.characters.first.toUpperCase(),
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                  ),
+            child: CircleAvatar(
+              radius: 44,
+              backgroundColor: theme.colorScheme.primaryContainer,
+              foregroundImage: photoUrl == null ? null : NetworkImage(photoUrl),
+              child: Text(
+                name.characters.first.toUpperCase(),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  color: theme.colorScheme.onPrimaryContainer,
                 ),
               ),
             ),

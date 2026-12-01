@@ -296,6 +296,7 @@ class _StopRow extends StatelessWidget {
             const SizedBox(width: 12),
             SizedBox(
               width: 24,
+              height: _height,
               child: Stack(
                 alignment: Alignment.center,
                 children: [

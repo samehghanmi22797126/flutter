@@ -13,6 +13,7 @@ firestore.rules.
 Usage:
   python3 tools/seed_firestore.py --create-editor   # once
   python3 tools/seed_firestore.py                    # after each build_data.py
+  python3 tools/seed_firestore.py --emulator         # the local Firestore emulator
 """
 
 import argparse
@@ -114,6 +115,12 @@ def existing_ids(base, token, collection):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--create-editor", action="store_true")
+    parser.add_argument(
+        "--emulator",
+        nargs="?",
+        const="localhost:8080",
+        help="upload to the Firestore emulator (default localhost:8080) instead",
+    )
     args = parser.parse_args()
     project_id, api_key = project()
     if args.create_editor:
@@ -121,9 +128,14 @@ def main():
         return
 
     seed = json.loads((ROOT / "data" / "seed.json").read_text())
-    token = sign_in(api_key)
     root = f"projects/{project_id}/databases/(default)/documents"
-    base = f"https://firestore.googleapis.com/v1/{root}"
+    if args.emulator:
+        # The emulator lets "owner" bypass the rules.
+        token = "owner"
+        base = f"http://{args.emulator}/v1/{root}"
+    else:
+        token = sign_in(api_key)
+        base = f"https://firestore.googleapis.com/v1/{root}"
 
     writes = []
     for collection in ("lines", "stations", "trains"):

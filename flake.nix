@@ -34,11 +34,13 @@
       # system image is about 1.7 GB, and androidenv adds one per platform
       # version. The emulator has its own SDK (packages.emulator).
       androidSdkArgs = {
-        # Plugins compile against their own SDK level (firebase_core uses 34).
+        # Plugins compile against their own SDK level: firebase_core uses 34,
+        # flutter_local_notifications 37.0.
         platformVersions = [
           "34"
           "35"
           platformVersion
+          "37.0"
         ];
         buildToolsVersions = [
           "35.0.0"
@@ -72,7 +74,7 @@
           default = pkgs.mkShellNoCC {
             packages = [
               flutter
-              pkgs.jdk17
+              pkgs.jdk21
               androidSdk
               pkgs.firebase-tools
             ];
@@ -80,7 +82,9 @@
             ANDROID_HOME = sdkRoot;
             ANDROID_SDK_ROOT = sdkRoot;
             ANDROID_NDK_HOME = "${sdkRoot}/ndk/${ndkVersion}";
-            JAVA_HOME = pkgs.jdk17.home;
+            # Gradle runs on 21 (AGP 9's release lint calls Java 21 APIs); the app
+            # itself compiles for Java 17 (android/app/build.gradle.kts).
+            JAVA_HOME = pkgs.jdk21.home;
 
             # The aapt2 that Gradle downloads from Maven does not run on NixOS.
             GRADLE_OPTS = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdkRoot}/build-tools/36.0.0/aapt2";
@@ -119,10 +123,27 @@
       );
 
       apps = forAllSystems (
-        system: _: {
+        system: pkgs: {
           emulator = {
             type = "app";
             program = "${self.packages.${system}.emulator}/bin/run-test-emulator";
+          };
+          # Local Firebase Auth and Firestore, for development and tests
+          # (see "Local Firebase" in the README). The emulators need Java 21.
+          firebase-emulators = {
+            type = "app";
+            program = pkgs.lib.getExe (
+              pkgs.writeShellApplication {
+                name = "firebase-emulators";
+                runtimeInputs = [
+                  pkgs.firebase-tools
+                  pkgs.jdk21
+                ];
+                text = ''
+                  exec firebase emulators:start --only auth,firestore --project prochain-train-tn "$@"
+                '';
+              }
+            );
           };
         }
       );

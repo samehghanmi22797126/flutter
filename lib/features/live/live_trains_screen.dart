@@ -85,7 +85,7 @@ class _LiveTrainsScreenState extends ConsumerState<LiveTrainsScreen> {
                 final trains = [
                   for (final t in snapshot.data!)
                     if (t.suburban == _suburban) t,
-                ]..sort((a, b) => a.status.index.compareTo(b.status.index));
+                ]..sort((a, b) => _order(a).compareTo(_order(b)));
                 if (trains.isEmpty) {
                   return RefreshIndicator(
                     onRefresh: _reload,
@@ -129,6 +129,14 @@ class _LiveTrainsScreenState extends ConsumerState<LiveTrainsScreen> {
     );
   }
 }
+
+/// Trains under way first, then those to come, then cancelled and arrived.
+int _order(LiveTrain t) => switch (t.status) {
+  LiveStatus.running => 0,
+  LiveStatus.planned => 1,
+  LiveStatus.cancelled => 2,
+  LiveStatus.done => 3,
+};
 
 class _LiveTile extends ConsumerWidget {
   const _LiveTile({required this.train});

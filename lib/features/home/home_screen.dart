@@ -37,6 +37,9 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+/// Beyond this, the nearest station isn't offered.
+const maxNearestMetres = 50000.0;
+
 class _HomeBody extends ConsumerWidget {
   const _HomeBody({required this.timetable});
 
@@ -59,7 +62,22 @@ class _HomeBody extends ConsumerWidget {
         ? timetable.nearest(position!.lat!, position.lon!)
         : null;
     final chosen = chosenId == null ? null : timetable.station(chosenId);
-    final station = chosen ?? here?.$1;
+    // Far from every line, "nearest" means nothing: ask for a station.
+    final nearby = here != null && here.$2 <= maxNearestMetres ? here.$1 : null;
+    final station = chosen ?? nearby;
+
+    if (station == null && here != null && nearby == null) {
+      return MessageView(
+        icon: Icons.wrong_location_outlined,
+        message: l10n.homeFar,
+        details: l10n.locationExplain,
+        actionLabel: l10n.homePickStation,
+        onAction: () => _pick(context, ref),
+      ).withSecondary(
+        label: l10n.actionRetry,
+        onPressed: () => ref.invalidate(locationProvider),
+      );
+    }
 
     if (station == null) {
       if (location.isLoading) return LoadingView(message: l10n.homeLocating);
@@ -92,8 +110,11 @@ class _HomeBody extends ConsumerWidget {
       );
     }
 
-    final distance = (position?.lat != null)
+    final metresAway = (position?.lat != null)
         ? metres(position!.lat!, position.lon!, station.lat, station.lon)
+        : null;
+    final distance = metresAway != null && metresAway <= maxNearestMetres
+        ? metresAway
         : null;
 
     return RefreshIndicator(
@@ -420,8 +441,10 @@ class _DirectionCardState extends ConsumerState<DirectionCard> {
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: IconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .expandedIconTapHint,
+                    tooltip: _expanded
+                        ? MaterialLocalizations.of(context).expandedIconTapHint
+                        : MaterialLocalizations.of(context)
+                              .collapsedIconTapHint,
                     onPressed: () => setState(() => _expanded = !_expanded),
                     icon: AnimatedRotation(
                       turns: _expanded ? 0.5 : 0,
@@ -459,14 +482,11 @@ class _NextDeparture extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Hero(
-          tag: 'time-${departure.train.id}',
-          child: Text(
-            clock(departure.time),
-            style: theme.textTheme.displaySmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
+        Text(
+          clock(departure.time),
+          style: theme.textTheme.displaySmall?.copyWith(
+            fontWeight: FontWeight.w700,
+            fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
         const SizedBox(width: 12),

@@ -93,6 +93,10 @@ class TimetableRepository {
     );
   }
 
+  /// Whether Firestore holds [current]'s version.
+  Future<bool> matchesFirestore(Timetable current) async =>
+      await remote?.latestVersion() == current.version;
+
   /// The Firestore timetable when its version differs from [current]'s, kept
   /// on the device; `null` when there is nothing newer.
   Future<Timetable?> fetchNewer(Timetable current) async {

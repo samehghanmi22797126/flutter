@@ -1251,6 +1251,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Publicité'**
   String get adLabel;
+
+  /// Home when far from every line
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune gare de banlieue à moins de 50 km de vous.'**
+  String get homeFar;
 }
 
 class _AppLocalizationsDelegate

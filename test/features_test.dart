@@ -76,6 +76,17 @@ void main() {
       },
     );
 
+    testWidgets('far from every line, asks for a station', (tester) async {
+      usePhoneScreen(tester);
+      setDeviceLocale(tester, const Locale('en'));
+      await pumpApp(tester, location: const LocationResult.found(48.85, 2.35));
+      expect(
+        find.text('No suburban station within 50 km of you.'),
+        findsOneWidget,
+      );
+      expect(find.text('Choose a station'), findsOneWidget);
+    });
+
     testWidgets('is in Arabic, right to left, with Arabic station names', (
       tester,
     ) async {

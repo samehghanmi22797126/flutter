@@ -49,6 +49,7 @@ Future<FollowOutcome> followTrain(
           number: train.number,
           station: stationName,
           stationId: station.id,
+          stationLabel: station.localName(languageCode),
           departure: departure,
           notifyAt: notifyAt,
           notified: false,

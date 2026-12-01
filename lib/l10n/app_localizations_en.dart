@@ -678,4 +678,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adLabel => 'Ad';
+
+  @override
+  String get homeFar => 'No suburban station within 50 km of you.';
 }

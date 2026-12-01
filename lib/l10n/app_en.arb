@@ -191,5 +191,6 @@
   "aboutHolidaySource": "Public holidays: Google's public calendar of Tunisian holidays.",
   "aboutLiveSource": "Live: SNCFT's train tracking.",
   "aboutDisclaimer": "Student app, not official. Positions on the map are estimates.",
-  "adLabel": "Ad"
+  "adLabel": "Ad",
+  "homeFar": "No suburban station within 50 km of you."
 }

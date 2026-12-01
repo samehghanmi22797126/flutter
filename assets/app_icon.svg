@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="44" fill="#00696B"/>
+  <g fill="#FFFFFF">
+    <!-- body -->
+    <rect x="52" y="34" width="88" height="104" rx="22"/>
+  </g>
+  <g fill="#00696B">
+    <!-- windows -->
+    <rect x="64" y="50" width="28" height="30" rx="6"/>
+    <rect x="100" y="50" width="28" height="30" rx="6"/>
+    <!-- lights -->
+    <circle cx="74" cy="110" r="8"/>
+    <circle cx="118" cy="110" r="8"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+    <!-- wheels / rails -->
+    <line x1="70" y1="146" x2="56" y2="164"/>
+    <line x1="122" y1="146" x2="136" y2="164"/>
+  </g>
+</svg>

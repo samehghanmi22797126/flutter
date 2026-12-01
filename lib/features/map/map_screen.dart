@@ -80,7 +80,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   static LatLng _centre(_Region r) => r == _Region.sahel
       ? const LatLng(35.66, 10.82)
-      : const LatLng(36.77, 10.20);
+      : const LatLng(36.77, 10.24);
 
   @override
   Widget build(BuildContext context) {

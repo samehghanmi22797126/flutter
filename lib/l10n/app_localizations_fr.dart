@@ -687,4 +687,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get adLabel => 'Publicité';
+
+  @override
+  String get homeFar => 'Aucune gare de banlieue à moins de 50 km de vous.';
 }

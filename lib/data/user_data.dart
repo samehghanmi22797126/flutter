@@ -18,6 +18,7 @@ class Follow {
     required this.number,
     required this.station,
     required this.stationId,
+    this.stationLabel,
     required this.departure,
     required this.notifyAt,
     required this.notified,
@@ -31,6 +32,9 @@ class Follow {
   /// The station's name on the line.
   final String station;
   final String stationId;
+
+  /// The station's name in the user's language, for the notifications.
+  final String? stationLabel;
 
   /// When the train leaves [station].
   final DateTime departure;
@@ -185,6 +189,7 @@ class FirestoreUserData implements UserData {
       'number': follow.number,
       'station': follow.station,
       'stationId': follow.stationId,
+      'stationLabel': follow.stationLabel ?? follow.station,
       'departure': Timestamp.fromDate(follow.departure),
       'notifyAt': Timestamp.fromDate(follow.notifyAt),
       'notified': false,

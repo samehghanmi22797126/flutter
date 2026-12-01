@@ -900,5 +900,9 @@
   "adLabel": "Publicité",
   "@adLabel": {
     "description": "Above the banner"
+  },
+  "homeFar": "Aucune gare de banlieue à moins de 50 km de vous.",
+  "@homeFar": {
+    "description": "Home when far from every line"
   }
 }

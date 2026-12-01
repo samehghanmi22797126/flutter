@@ -677,4 +677,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adLabel => 'إعلان';
+
+  @override
+  String get homeFar => 'لا توجد محطة ضواحٍ على بعد أقل من 50 كم منك.';
 }

@@ -77,9 +77,8 @@ class TimetableNotifier extends AsyncNotifier<LoadedTimetable> {
       final newer = await repository.fetchNewer(current);
       if (newer != null) {
         state = AsyncData(LoadedTimetable(newer, TimetableSource.firestore));
-      } else if (repository.remote != null &&
-          state.value?.source == TimetableSource.cache) {
-        // The copy on the device is Firestore's latest.
+      } else if (await repository.matchesFirestore(current)) {
+        // The copy shown is Firestore's latest.
         state = AsyncData(LoadedTimetable(current, TimetableSource.firestore));
       }
     } on Object {
@@ -168,7 +167,10 @@ final liveReportsProvider = Provider.autoDispose<Map<String, LiveReport>>((
   final minute = ref.watch(nowProvider).value?.minute ?? 0;
   return {
     for (final e in liveReports(feed, timetable).entries)
-      if (e.value.isCurrent(minute)) e.key: e.value,
+      // A train not yet set off, with no delay announced, says nothing.
+      if (e.value.isCurrent(minute) &&
+          !(e.value.status == LiveStatus.planned && e.value.delay == 0))
+        e.key: e.value,
   };
 });
 
