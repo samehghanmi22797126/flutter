@@ -402,6 +402,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trainArrived => 'وصل';
 
   @override
+  String get trainSchedule => 'مواعيد الرحلة';
+
+  @override
+  String get trainDeparture => 'الانطلاق';
+
+  @override
+  String get trainArrival => 'الوصول';
+
+  @override
   String get trainNotToday => 'لا يسير اليوم';
 
   @override
@@ -555,6 +564,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportIntro =>
       'تأخير، قطار ملغى، مشكلة في محطة أو في التطبيق؟ أخبرنا بما حدث.';
+
+  @override
+  String get myReports => 'بلاغاتي';
+
+  @override
+  String get reportsEmpty => 'لم ترسل أي بلاغ بعد.';
+
+  @override
+  String get reportsLoadFailed =>
+      'تعذر تحميل بلاغاتك. تحقق من اتصالك بالإنترنت.';
 
   @override
   String get reportKind => 'نوع المشكلة';

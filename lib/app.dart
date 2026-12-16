@@ -11,7 +11,7 @@ import 'l10n/app_localizations.dart';
 import 'router/app_router.dart';
 
 /// Whether push notifications are set up at startup. Off in tests.
-final notificationsEnabledProvider = Provider<bool>((ref) => true);
+final notificationsEnabledProvider = Provider<bool>((ref) => !kIsWeb);
 
 class App extends ConsumerStatefulWidget {
   const App({super.key});

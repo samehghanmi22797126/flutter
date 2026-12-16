@@ -152,6 +152,7 @@ class AppDrawer extends ConsumerWidget {
           item(Icons.sensors, l10n.menuLive, Routes.live),
           item(Icons.event_outlined, l10n.menuHolidays, Routes.holidays),
           item(Icons.report_outlined, l10n.menuReport, Routes.report),
+          item(Icons.history, l10n.myReports, Routes.reports),
           const Divider(),
           item(Icons.settings_outlined, l10n.menuSettings, Routes.settings),
           item(Icons.info_outline, l10n.menuAbout, Routes.about),

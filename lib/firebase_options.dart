@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -53,10 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBGQTnfcDI9Ac6OIsmMPkQSeldz-F6CVgo',
-    appId: '1:149907961876:android:f266bf81ec4f7461598f01',
-    messagingSenderId: '149907961876',
-    projectId: 'prochain-train-tn',
-    storageBucket: 'prochain-train-tn.firebasestorage.app',
+    apiKey: 'AIzaSyBN6DSib1BZEIwknVHcNfBmWRs_4elGBZk',
+    appId: '1:39476263786:android:7a0afdab5ad3173b650313',
+    messagingSenderId: '39476263786',
+    projectId: 'prochain-train-sameh',
+    storageBucket: 'prochain-train-sameh.firebasestorage.app',
+  );
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyDLMRhZ8t-bSNAk8MC1wm1EPawLg39jKwg',
+    appId: '1:39476263786:web:5585a0b907f55a52650313',
+    messagingSenderId: '39476263786',
+    projectId: 'prochain-train-sameh',
+    authDomain: 'prochain-train-sameh.firebaseapp.com',
+    storageBucket: 'prochain-train-sameh.firebasestorage.app',
+    measurementId: 'G-Z7V70D1SNL',
   );
 }

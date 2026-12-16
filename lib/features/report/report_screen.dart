@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/providers.dart';
 import '../../data/user_data.dart';
 import '../../l10n/app_localizations.dart';
+import '../../router/app_router.dart';
 import '../auth/auth_widgets.dart';
 
 /// A form to report a delay, a cancelled train or a problem; saved in the
@@ -51,7 +52,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
           )
           .timeout(const Duration(seconds: 20));
       messenger.showSnackBar(SnackBar(content: Text(l10n.reportSent)));
-      if (mounted) context.pop();
+      if (mounted) context.goNamed(Routes.reports);
     } on Object {
       messenger.showSnackBar(SnackBar(content: Text(l10n.reportFailed)));
     } finally {
@@ -63,7 +64,16 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.menuReport)),
+      appBar: AppBar(
+        title: Text(l10n.menuReport),
+        actions: [
+          IconButton(
+            tooltip: l10n.myReports,
+            icon: const Icon(Icons.history),
+            onPressed: () => context.pushNamed(Routes.reports),
+          ),
+        ],
+      ),
       body: AuthLayout(
         children: [
           Text(l10n.reportIntro, style: Theme.of(context).textTheme.bodyLarge),

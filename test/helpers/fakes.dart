@@ -10,6 +10,7 @@ class FakeUserData implements UserData {
   final followList = <Follow>[];
   final notificationList = <AppNotification>[];
   final reports = <String>[];
+  final reportEntries = <String, List<UserReport>>{};
   final tokens = <String>[];
   bool failWrites = false;
   final _changes = StreamController<void>.broadcast();
@@ -119,7 +120,23 @@ class FakeUserData implements UserData {
   }) async {
     _check();
     reports.add('${kind.name}:$train:$message');
+    final entries = reportEntries.putIfAbsent(uid, () => []);
+    entries.insert(
+      0,
+      UserReport(
+        id: 'r${entries.length + 1}',
+        kind: kind,
+        message: message,
+        train: train,
+        createdAt: DateTime.now(),
+      ),
+    );
+    _changed();
   }
+
+  @override
+  Stream<List<UserReport>> userReports(String uid) =>
+      _watch(() => [...?reportEntries[uid]]);
 }
 
 class FakeLocationService implements LocationService {

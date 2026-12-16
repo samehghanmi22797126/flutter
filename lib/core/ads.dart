@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,7 +7,9 @@ import '../l10n/app_localizations.dart';
 import 'config.dart';
 
 /// Whether ads are shown. Off in tests.
-final adsEnabledProvider = Provider<bool>((ref) => AppConfig.adsEnabled);
+final adsEnabledProvider = Provider<bool>(
+  (ref) => AppConfig.adsEnabled && !kIsWeb,
+);
 
 /// A banner (Google's test ad unit), taking no space until an ad has loaded.
 class AdBanner extends ConsumerStatefulWidget {

@@ -1,41 +1,41 @@
 {
   "project_info": {
-    "project_number": "149907961876",
-    "project_id": "prochain-train-tn",
-    "storage_bucket": "prochain-train-tn.firebasestorage.app"
+    "project_number": "39476263786",
+    "project_id": "prochain-train-sameh",
+    "storage_bucket": "prochain-train-sameh.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:149907961876:android:f266bf81ec4f7461598f01",
+        "mobilesdk_app_id": "1:39476263786:android:7a0afdab5ad3173b650313",
         "android_client_info": {
           "package_name": "tn.prochaintrain.prochain_train"
         }
       },
       "oauth_client": [
         {
-          "client_id": "149907961876-pve81hlfj6s3hne10n8comi8biqeqff7.apps.googleusercontent.com",
+          "client_id": "39476263786-4uu65h99n3fvifq03q1vhcu5mvahhdk8.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "tn.prochaintrain.prochain_train",
-            "certificate_hash": "c95cf0f655bb8f0711746bc407849c15194184cd"
+            "certificate_hash": "f42b94128c0e014e2cc314d0d4ddfe241772a93f"
           }
         },
         {
-          "client_id": "149907961876-de7e2n1nrvkmdv3ojhdqigh7goehikmo.apps.googleusercontent.com",
+          "client_id": "39476263786-bqf9h9daeuu350k7manom3r7l79rgb0l.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBGQTnfcDI9Ac6OIsmMPkQSeldz-F6CVgo"
+          "current_key": "AIzaSyBN6DSib1BZEIwknVHcNfBmWRs_4elGBZk"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "149907961876-de7e2n1nrvkmdv3ojhdqigh7goehikmo.apps.googleusercontent.com",
+              "client_id": "39476263786-bqf9h9daeuu350k7manom3r7l79rgb0l.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

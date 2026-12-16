@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
@@ -17,7 +18,9 @@ import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  if (!kIsWeb) {
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  }
   final (_, preferences, cache) = await (
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
     openPreferences(),
@@ -31,7 +34,7 @@ Future<void> main() async {
       8080,
     );
   }
-  if (AppConfig.adsEnabled) {
+  if (AppConfig.adsEnabled && !kIsWeb) {
     // Not awaited: ads appear once it's ready.
     MobileAds.instance.initialize();
   }

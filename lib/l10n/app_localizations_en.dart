@@ -401,6 +401,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trainArrived => 'Arrived';
 
   @override
+  String get trainSchedule => 'Journey times';
+
+  @override
+  String get trainDeparture => 'Departure';
+
+  @override
+  String get trainArrival => 'Arrival';
+
+  @override
   String get trainNotToday => 'Not running today';
 
   @override
@@ -554,6 +563,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportIntro =>
       'A delay, a cancelled train, a problem at a station or in the app? Tell us what happened.';
+
+  @override
+  String get myReports => 'My reports';
+
+  @override
+  String get reportsEmpty => 'You haven\'t sent any reports yet.';
+
+  @override
+  String get reportsLoadFailed =>
+      'Couldn\'t load your reports. Check your connection.';
 
   @override
   String get reportKind => 'Kind of problem';

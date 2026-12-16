@@ -202,6 +202,12 @@ final notificationsProvider = StreamProvider<List<AppNotification>>((ref) {
   return ref.watch(userDataProvider).notifications(uid);
 });
 
+final reportsProvider = StreamProvider<List<UserReport>>((ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return Stream.value(const []);
+  return ref.watch(userDataProvider).userReports(uid);
+});
+
 /// The station the home screen shows when the user picked one; `null` to
 /// use the nearest.
 class ChosenStationNotifier extends Notifier<String?> {

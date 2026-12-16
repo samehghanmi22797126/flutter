@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -802,6 +799,24 @@ abstract class AppLocalizations {
   /// **'Arrivé'**
   String get trainArrived;
 
+  /// No description provided for @trainSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires du trajet'**
+  String get trainSchedule;
+
+  /// No description provided for @trainDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get trainDeparture;
+
+  /// No description provided for @trainArrival.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée'**
+  String get trainArrival;
+
   /// Train state
   ///
   /// In fr, this message translates to:
@@ -1059,6 +1074,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Un retard, un train supprimé, un souci en gare ou dans l\'application ? Dites-nous ce qui s\'est passé.'**
   String get reportIntro;
+
+  /// Title and navigation item
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes signalements'**
+  String get myReports;
+
+  /// Empty state
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez encore envoyé aucun signalement.'**
+  String get reportsEmpty;
+
+  /// Error state
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger vos signalements. Vérifiez votre connexion.'**
+  String get reportsLoadFailed;
 
   /// Field
   ///

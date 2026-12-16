@@ -65,6 +65,23 @@ class AppNotification {
 
 enum ReportKind { delay, cancellation, station, app, other }
 
+/// A problem submitted by the signed-in user in `reports/{id}`.
+class UserReport {
+  const UserReport({
+    required this.id,
+    required this.kind,
+    required this.message,
+    required this.createdAt,
+    this.train,
+  });
+
+  final String id;
+  final ReportKind kind;
+  final String message;
+  final String? train;
+  final DateTime createdAt;
+}
+
 /// Reads and writes the signed-in user's data. Firestore in the app; a fake
 /// in tests.
 abstract interface class UserData {
@@ -95,6 +112,8 @@ abstract interface class UserData {
     required String message,
     String? train,
   });
+
+  Stream<List<UserReport>> userReports(String uid);
 }
 
 class FirestoreUserData implements UserData {
@@ -248,4 +267,35 @@ class FirestoreUserData implements UserData {
     if (train != null && train.isNotEmpty) 'train': train,
     'createdAt': FieldValue.serverTimestamp(),
   });
+
+  @override
+  Stream<List<UserReport>> userReports(String uid) => _db
+      .collection('reports')
+      .where('uid', isEqualTo: uid)
+      .limit(50)
+      .snapshots()
+      .map((snapshot) {
+        final reports = [
+          for (final doc in snapshot.docs)
+            // Keep the account boundary explicit in the UI too. Firestore
+            // rules and the query enforce this on the server; this also
+            // prevents an unexpected cached/malformed document from being
+            // shown under the wrong account.
+            if (doc.data()['uid'] == uid)
+              UserReport(
+                id: doc.id,
+                kind: ReportKind.values.firstWhere(
+                  (kind) => kind.name == doc.data()['kind'],
+                  orElse: () => ReportKind.other,
+                ),
+                message: doc.data()['message'] as String? ?? '',
+                train: doc.data()['train'] as String?,
+                createdAt:
+                    (doc.data()['createdAt'] as Timestamp?)?.toDate() ??
+                    DateTime.now(),
+              ),
+        ];
+        reports.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        return reports;
+      });
 }

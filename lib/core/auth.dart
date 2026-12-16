@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -132,7 +133,22 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<bool> signInWithGoogle() async {
-    // The web client ID (serverClientId) is read from google-services.json.
+    // google_sign_in_web deliberately does not support authenticate(): on
+    // Web, Firebase Auth owns the popup and its Google OAuth configuration.
+    if (kIsWeb) {
+      try {
+        await _auth.signInWithPopup(GoogleAuthProvider());
+        return true;
+      } on FirebaseAuthException catch (error) {
+        if (error.code == 'popup-closed-by-user' ||
+            error.code == 'cancelled-popup-request') {
+          return false;
+        }
+        throw AuthException(failureFromCode(error.code));
+      }
+    }
+
+    // Native platforms use the Google Sign-In plugin to obtain an ID token.
     await (_googleReady ??= _google.initialize());
     final GoogleSignInAccount account;
     try {

@@ -406,6 +406,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trainArrived => 'Arrivé';
 
   @override
+  String get trainSchedule => 'Horaires du trajet';
+
+  @override
+  String get trainDeparture => 'Départ';
+
+  @override
+  String get trainArrival => 'Arrivée';
+
+  @override
   String get trainNotToday => 'Ne circule pas aujourd\'hui';
 
   @override
@@ -562,6 +571,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportIntro =>
       'Un retard, un train supprimé, un souci en gare ou dans l\'application ? Dites-nous ce qui s\'est passé.';
+
+  @override
+  String get myReports => 'Mes signalements';
+
+  @override
+  String get reportsEmpty => 'Vous n\'avez encore envoyé aucun signalement.';
+
+  @override
+  String get reportsLoadFailed =>
+      'Impossible de charger vos signalements. Vérifiez votre connexion.';
 
   @override
   String get reportKind => 'Type de problème';

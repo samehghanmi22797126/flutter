@@ -57,13 +57,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
       body: AuthLayout(
         children: [
-          Text(l10n.authRegisterTitle, style: theme.textTheme.headlineMedium),
+          const Center(child: AppLogo()),
+          const SizedBox(height: 24),
+          Text(
+            l10n.authRegisterTitle,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineMedium,
+          ),
           const SizedBox(height: 8),
           Text(
             l10n.authRegisterSubtitle,
+            textAlign: TextAlign.center,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

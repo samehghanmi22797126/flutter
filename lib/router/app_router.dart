@@ -16,6 +16,7 @@ import '../features/my_trains/my_trains_screen.dart';
 import '../features/profile/edit_profile_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/report/report_screen.dart';
+import '../features/report/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/main_shell.dart';
 import '../features/stations/station_detail_screen.dart';
@@ -38,6 +39,7 @@ abstract final class Routes {
   static const live = 'live';
   static const holidays = 'holidays';
   static const report = 'report';
+  static const reports = 'reports';
   static const profile = 'profile';
   static const editProfile = 'edit-profile';
   static const settings = 'settings';
@@ -203,6 +205,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/report',
         name: Routes.report,
         builder: (_, _) => const ReportScreen(),
+      ),
+      GoRoute(
+        path: '/reports',
+        name: Routes.reports,
+        builder: (_, _) => const ReportsScreen(),
       ),
       GoRoute(
         path: '/profile',

@@ -141,6 +141,10 @@ class _Header extends StatelessWidget {
     final languageCode = Localizations.localeOf(context).languageCode;
     String name(String s) =>
         timetable.stationOnLine(line.id, s)?.localName(languageCode) ?? s;
+    final origin = name(timetable.originOf(train));
+    final destination = name(timetable.terminusOf(train));
+    final departureTime = train.times[train.firstIndex];
+    final arrivalTime = train.times[train.lastIndex];
     final report = this.report;
     final liveText = report == null
         ? (trackedLine ? l10n.liveNoReport : l10n.liveNotTracked)
@@ -172,7 +176,50 @@ class _Header extends StatelessWidget {
                     style: theme.textTheme.titleLarge,
                   ),
                   Text(daysText(l10n, train.days)),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.trainSchedule,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _JourneyTime(
+                            label: l10n.trainDeparture,
+                            station: origin,
+                            time: clock(departureTime),
+                            icon: Icons.trip_origin,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                        Expanded(
+                          child: _JourneyTime(
+                            label: l10n.trainArrival,
+                            station: destination,
+                            time: clock(arrivalTime),
+                            icon: Icons.location_on_outlined,
+                            alignEnd: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       Chip(
@@ -208,6 +255,74 @@ class _Header extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _JourneyTime extends StatelessWidget {
+  const _JourneyTime({
+    required this.label,
+    required this.station,
+    required this.time,
+    required this.icon,
+    this.alignEnd = false,
+  });
+
+  final String label;
+  final String station;
+  final String time;
+  final IconData icon;
+  final bool alignEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final alignment = alignEnd
+        ? CrossAxisAlignment.end
+        : CrossAxisAlignment.start;
+    return Column(
+      crossAxisAlignment: alignment,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: theme.colorScheme.primary),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          station,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: alignEnd ? TextAlign.end : TextAlign.start,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Text(
+            time,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: theme.colorScheme.primary,
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
